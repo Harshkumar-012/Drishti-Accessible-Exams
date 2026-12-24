@@ -10,33 +10,415 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as RegisterRouteImport } from './routes/register'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedAccountStatusRouteImport } from './routes/_authenticated/account-status'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedHistoryRouteImport } from './routes/_authenticated/history'
+import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
+import { Route as AuthenticatedSupportRouteImport } from './routes/_authenticated/support'
+import { Route as AuthenticatedAdminActivityRouteImport } from './routes/_authenticated/admin.activity'
+import { Route as AuthenticatedAdminExamsRouteImport } from './routes/_authenticated/admin.exams'
+import { Route as AuthenticatedAdminFeedbackRouteImport } from './routes/_authenticated/admin.feedback'
+import { Route as AuthenticatedAdminSettingsRouteImport } from './routes/_authenticated/admin.settings'
+import { Route as AuthenticatedAdminUsersRouteImport } from './routes/_authenticated/admin.users'
+import { Route as AuthenticatedAttemptAttemptIdRouteImport } from './routes/_authenticated/attempt.$attemptId'
+import { Route as AuthenticatedExamsIndexRouteImport } from './routes/_authenticated/exams.index'
+import { Route as AuthenticatedExamsExamIdRouteImport } from './routes/_authenticated/exams.$examId'
+import { Route as AuthenticatedResultsIndexRouteImport } from './routes/_authenticated/results.index'
+import { Route as AuthenticatedResultsAttemptIdRouteImport } from './routes/_authenticated/results.$attemptId'
+import { Route as AuthenticatedSettingsAccessibilityRouteImport } from './routes/_authenticated/settings.accessibility'
+import { Route as AuthenticatedSettingsVoiceRouteImport } from './routes/_authenticated/settings.voice'
+import { Route as AuthenticatedSubmittedAttemptIdRouteImport } from './routes/_authenticated/submitted.$attemptId'
+import { Route as AuthenticatedTeacherStudentsRouteImport } from './routes/_authenticated/teacher.students'
+import { Route as AuthenticatedTeacherExamsIndexRouteImport } from './routes/_authenticated/teacher.exams.index'
+import { Route as AuthenticatedTeacherExamsNewRouteImport } from './routes/_authenticated/teacher.exams.new'
+import { Route as AuthenticatedTeacherReviewAttemptIdRouteImport } from './routes/_authenticated/teacher.review.$attemptId'
+import { Route as AuthenticatedTeacherExamsExamIdIndexRouteImport } from './routes/_authenticated/teacher.exams.$examId.index'
+import { Route as AuthenticatedTeacherExamsExamIdLiveRouteImport } from './routes/_authenticated/teacher.exams.$examId.live'
+import { Route as AuthenticatedTeacherExamsExamIdResultsRouteImport } from './routes/_authenticated/teacher.exams.$examId.results'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAccountStatusRoute =
+  AuthenticatedAccountStatusRouteImport.update({
+    id: '/account-status',
+    path: '/account-status',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedHistoryRoute = AuthenticatedHistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedSupportRoute = AuthenticatedSupportRouteImport.update({
+  id: '/support',
+  path: '/support',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAdminActivityRoute =
+  AuthenticatedAdminActivityRouteImport.update({
+    id: '/admin/activity',
+    path: '/admin/activity',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAdminExamsRoute = AuthenticatedAdminExamsRouteImport.update({
+  id: '/admin/exams',
+  path: '/admin/exams',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAdminFeedbackRoute =
+  AuthenticatedAdminFeedbackRouteImport.update({
+    id: '/admin/feedback',
+    path: '/admin/feedback',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAdminSettingsRoute =
+  AuthenticatedAdminSettingsRouteImport.update({
+    id: '/admin/settings',
+    path: '/admin/settings',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAdminUsersRoute = AuthenticatedAdminUsersRouteImport.update({
+  id: '/admin/users',
+  path: '/admin/users',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAttemptAttemptIdRoute =
+  AuthenticatedAttemptAttemptIdRouteImport.update({
+    id: '/attempt/$attemptId',
+    path: '/attempt/$attemptId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedExamsIndexRoute = AuthenticatedExamsIndexRouteImport.update({
+  id: '/exams/',
+  path: '/exams/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedExamsExamIdRoute =
+  AuthenticatedExamsExamIdRouteImport.update({
+    id: '/exams/$examId',
+    path: '/exams/$examId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedResultsIndexRoute =
+  AuthenticatedResultsIndexRouteImport.update({
+    id: '/results/',
+    path: '/results/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedResultsAttemptIdRoute =
+  AuthenticatedResultsAttemptIdRouteImport.update({
+    id: '/results/$attemptId',
+    path: '/results/$attemptId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedSettingsAccessibilityRoute =
+  AuthenticatedSettingsAccessibilityRouteImport.update({
+    id: '/settings/accessibility',
+    path: '/settings/accessibility',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedSettingsVoiceRoute =
+  AuthenticatedSettingsVoiceRouteImport.update({
+    id: '/settings/voice',
+    path: '/settings/voice',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedSubmittedAttemptIdRoute =
+  AuthenticatedSubmittedAttemptIdRouteImport.update({
+    id: '/submitted/$attemptId',
+    path: '/submitted/$attemptId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTeacherStudentsRoute =
+  AuthenticatedTeacherStudentsRouteImport.update({
+    id: '/teacher/students',
+    path: '/teacher/students',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTeacherExamsIndexRoute =
+  AuthenticatedTeacherExamsIndexRouteImport.update({
+    id: '/teacher/exams/',
+    path: '/teacher/exams/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTeacherExamsNewRoute =
+  AuthenticatedTeacherExamsNewRouteImport.update({
+    id: '/teacher/exams/new',
+    path: '/teacher/exams/new',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTeacherReviewAttemptIdRoute =
+  AuthenticatedTeacherReviewAttemptIdRouteImport.update({
+    id: '/teacher/review/$attemptId',
+    path: '/teacher/review/$attemptId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTeacherExamsExamIdIndexRoute =
+  AuthenticatedTeacherExamsExamIdIndexRouteImport.update({
+    id: '/teacher/exams/$examId/',
+    path: '/teacher/exams/$examId/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTeacherExamsExamIdLiveRoute =
+  AuthenticatedTeacherExamsExamIdLiveRouteImport.update({
+    id: '/teacher/exams/$examId/live',
+    path: '/teacher/exams/$examId/live',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTeacherExamsExamIdResultsRoute =
+  AuthenticatedTeacherExamsExamIdResultsRouteImport.update({
+    id: '/teacher/exams/$examId/results',
+    path: '/teacher/exams/$examId/results',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/register': typeof RegisterRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/account-status': typeof AuthenticatedAccountStatusRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/history': typeof AuthenticatedHistoryRoute
+  '/profile': typeof AuthenticatedProfileRoute
+  '/support': typeof AuthenticatedSupportRoute
+  '/admin/activity': typeof AuthenticatedAdminActivityRoute
+  '/admin/exams': typeof AuthenticatedAdminExamsRoute
+  '/admin/feedback': typeof AuthenticatedAdminFeedbackRoute
+  '/admin/settings': typeof AuthenticatedAdminSettingsRoute
+  '/admin/users': typeof AuthenticatedAdminUsersRoute
+  '/attempt/$attemptId': typeof AuthenticatedAttemptAttemptIdRoute
+  '/exams/$examId': typeof AuthenticatedExamsExamIdRoute
+  '/results/$attemptId': typeof AuthenticatedResultsAttemptIdRoute
+  '/settings/accessibility': typeof AuthenticatedSettingsAccessibilityRoute
+  '/settings/voice': typeof AuthenticatedSettingsVoiceRoute
+  '/submitted/$attemptId': typeof AuthenticatedSubmittedAttemptIdRoute
+  '/teacher/students': typeof AuthenticatedTeacherStudentsRoute
+  '/exams/': typeof AuthenticatedExamsIndexRoute
+  '/results/': typeof AuthenticatedResultsIndexRoute
+  '/teacher/exams/new': typeof AuthenticatedTeacherExamsNewRoute
+  '/teacher/review/$attemptId': typeof AuthenticatedTeacherReviewAttemptIdRoute
+  '/teacher/exams/': typeof AuthenticatedTeacherExamsIndexRoute
+  '/teacher/exams/$examId/live': typeof AuthenticatedTeacherExamsExamIdLiveRoute
+  '/teacher/exams/$examId/results': typeof AuthenticatedTeacherExamsExamIdResultsRoute
+  '/teacher/exams/$examId/': typeof AuthenticatedTeacherExamsExamIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/register': typeof RegisterRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/account-status': typeof AuthenticatedAccountStatusRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/history': typeof AuthenticatedHistoryRoute
+  '/profile': typeof AuthenticatedProfileRoute
+  '/support': typeof AuthenticatedSupportRoute
+  '/admin/activity': typeof AuthenticatedAdminActivityRoute
+  '/admin/exams': typeof AuthenticatedAdminExamsRoute
+  '/admin/feedback': typeof AuthenticatedAdminFeedbackRoute
+  '/admin/settings': typeof AuthenticatedAdminSettingsRoute
+  '/admin/users': typeof AuthenticatedAdminUsersRoute
+  '/attempt/$attemptId': typeof AuthenticatedAttemptAttemptIdRoute
+  '/exams/$examId': typeof AuthenticatedExamsExamIdRoute
+  '/results/$attemptId': typeof AuthenticatedResultsAttemptIdRoute
+  '/settings/accessibility': typeof AuthenticatedSettingsAccessibilityRoute
+  '/settings/voice': typeof AuthenticatedSettingsVoiceRoute
+  '/submitted/$attemptId': typeof AuthenticatedSubmittedAttemptIdRoute
+  '/teacher/students': typeof AuthenticatedTeacherStudentsRoute
+  '/exams': typeof AuthenticatedExamsIndexRoute
+  '/results': typeof AuthenticatedResultsIndexRoute
+  '/teacher/exams/new': typeof AuthenticatedTeacherExamsNewRoute
+  '/teacher/review/$attemptId': typeof AuthenticatedTeacherReviewAttemptIdRoute
+  '/teacher/exams': typeof AuthenticatedTeacherExamsIndexRoute
+  '/teacher/exams/$examId/live': typeof AuthenticatedTeacherExamsExamIdLiveRoute
+  '/teacher/exams/$examId/results': typeof AuthenticatedTeacherExamsExamIdResultsRoute
+  '/teacher/exams/$examId': typeof AuthenticatedTeacherExamsExamIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/register': typeof RegisterRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/account-status': typeof AuthenticatedAccountStatusRoute
+  '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/history': typeof AuthenticatedHistoryRoute
+  '/_authenticated/profile': typeof AuthenticatedProfileRoute
+  '/_authenticated/support': typeof AuthenticatedSupportRoute
+  '/_authenticated/admin/activity': typeof AuthenticatedAdminActivityRoute
+  '/_authenticated/admin/exams': typeof AuthenticatedAdminExamsRoute
+  '/_authenticated/admin/feedback': typeof AuthenticatedAdminFeedbackRoute
+  '/_authenticated/admin/settings': typeof AuthenticatedAdminSettingsRoute
+  '/_authenticated/admin/users': typeof AuthenticatedAdminUsersRoute
+  '/_authenticated/attempt/$attemptId': typeof AuthenticatedAttemptAttemptIdRoute
+  '/_authenticated/exams/$examId': typeof AuthenticatedExamsExamIdRoute
+  '/_authenticated/results/$attemptId': typeof AuthenticatedResultsAttemptIdRoute
+  '/_authenticated/settings/accessibility': typeof AuthenticatedSettingsAccessibilityRoute
+  '/_authenticated/settings/voice': typeof AuthenticatedSettingsVoiceRoute
+  '/_authenticated/submitted/$attemptId': typeof AuthenticatedSubmittedAttemptIdRoute
+  '/_authenticated/teacher/students': typeof AuthenticatedTeacherStudentsRoute
+  '/_authenticated/exams/': typeof AuthenticatedExamsIndexRoute
+  '/_authenticated/results/': typeof AuthenticatedResultsIndexRoute
+  '/_authenticated/teacher/exams/new': typeof AuthenticatedTeacherExamsNewRoute
+  '/_authenticated/teacher/review/$attemptId': typeof AuthenticatedTeacherReviewAttemptIdRoute
+  '/_authenticated/teacher/exams/': typeof AuthenticatedTeacherExamsIndexRoute
+  '/_authenticated/teacher/exams/$examId/live': typeof AuthenticatedTeacherExamsExamIdLiveRoute
+  '/_authenticated/teacher/exams/$examId/results': typeof AuthenticatedTeacherExamsExamIdResultsRoute
+  '/_authenticated/teacher/exams/$examId/': typeof AuthenticatedTeacherExamsExamIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/forgot-password'
+    | '/register'
+    | '/reset-password'
+    | '/account-status'
+    | '/dashboard'
+    | '/history'
+    | '/profile'
+    | '/support'
+    | '/admin/activity'
+    | '/admin/exams'
+    | '/admin/feedback'
+    | '/admin/settings'
+    | '/admin/users'
+    | '/attempt/$attemptId'
+    | '/exams/$examId'
+    | '/results/$attemptId'
+    | '/settings/accessibility'
+    | '/settings/voice'
+    | '/submitted/$attemptId'
+    | '/teacher/students'
+    | '/exams/'
+    | '/results/'
+    | '/teacher/exams/new'
+    | '/teacher/review/$attemptId'
+    | '/teacher/exams/'
+    | '/teacher/exams/$examId/live'
+    | '/teacher/exams/$examId/results'
+    | '/teacher/exams/$examId/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/forgot-password'
+    | '/register'
+    | '/reset-password'
+    | '/account-status'
+    | '/dashboard'
+    | '/history'
+    | '/profile'
+    | '/support'
+    | '/admin/activity'
+    | '/admin/exams'
+    | '/admin/feedback'
+    | '/admin/settings'
+    | '/admin/users'
+    | '/attempt/$attemptId'
+    | '/exams/$examId'
+    | '/results/$attemptId'
+    | '/settings/accessibility'
+    | '/settings/voice'
+    | '/submitted/$attemptId'
+    | '/teacher/students'
+    | '/exams'
+    | '/results'
+    | '/teacher/exams/new'
+    | '/teacher/review/$attemptId'
+    | '/teacher/exams'
+    | '/teacher/exams/$examId/live'
+    | '/teacher/exams/$examId/results'
+    | '/teacher/exams/$examId'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/forgot-password'
+    | '/register'
+    | '/reset-password'
+    | '/_authenticated/account-status'
+    | '/_authenticated/dashboard'
+    | '/_authenticated/history'
+    | '/_authenticated/profile'
+    | '/_authenticated/support'
+    | '/_authenticated/admin/activity'
+    | '/_authenticated/admin/exams'
+    | '/_authenticated/admin/feedback'
+    | '/_authenticated/admin/settings'
+    | '/_authenticated/admin/users'
+    | '/_authenticated/attempt/$attemptId'
+    | '/_authenticated/exams/$examId'
+    | '/_authenticated/results/$attemptId'
+    | '/_authenticated/settings/accessibility'
+    | '/_authenticated/settings/voice'
+    | '/_authenticated/submitted/$attemptId'
+    | '/_authenticated/teacher/students'
+    | '/_authenticated/exams/'
+    | '/_authenticated/results/'
+    | '/_authenticated/teacher/exams/new'
+    | '/_authenticated/teacher/review/$attemptId'
+    | '/_authenticated/teacher/exams/'
+    | '/_authenticated/teacher/exams/$examId/live'
+    | '/_authenticated/teacher/exams/$examId/results'
+    | '/_authenticated/teacher/exams/$examId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
+  RegisterRoute: typeof RegisterRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +430,290 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/account-status': {
+      id: '/_authenticated/account-status'
+      path: '/account-status'
+      fullPath: '/account-status'
+      preLoaderRoute: typeof AuthenticatedAccountStatusRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/history': {
+      id: '/_authenticated/history'
+      path: '/history'
+      fullPath: '/history'
+      preLoaderRoute: typeof AuthenticatedHistoryRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/profile': {
+      id: '/_authenticated/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof AuthenticatedProfileRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/support': {
+      id: '/_authenticated/support'
+      path: '/support'
+      fullPath: '/support'
+      preLoaderRoute: typeof AuthenticatedSupportRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/admin/activity': {
+      id: '/_authenticated/admin/activity'
+      path: '/admin/activity'
+      fullPath: '/admin/activity'
+      preLoaderRoute: typeof AuthenticatedAdminActivityRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/admin/exams': {
+      id: '/_authenticated/admin/exams'
+      path: '/admin/exams'
+      fullPath: '/admin/exams'
+      preLoaderRoute: typeof AuthenticatedAdminExamsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/admin/feedback': {
+      id: '/_authenticated/admin/feedback'
+      path: '/admin/feedback'
+      fullPath: '/admin/feedback'
+      preLoaderRoute: typeof AuthenticatedAdminFeedbackRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/admin/settings': {
+      id: '/_authenticated/admin/settings'
+      path: '/admin/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AuthenticatedAdminSettingsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/admin/users': {
+      id: '/_authenticated/admin/users'
+      path: '/admin/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AuthenticatedAdminUsersRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/attempt/$attemptId': {
+      id: '/_authenticated/attempt/$attemptId'
+      path: '/attempt/$attemptId'
+      fullPath: '/attempt/$attemptId'
+      preLoaderRoute: typeof AuthenticatedAttemptAttemptIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/exams/': {
+      id: '/_authenticated/exams/'
+      path: '/exams'
+      fullPath: '/exams/'
+      preLoaderRoute: typeof AuthenticatedExamsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/exams/$examId': {
+      id: '/_authenticated/exams/$examId'
+      path: '/exams/$examId'
+      fullPath: '/exams/$examId'
+      preLoaderRoute: typeof AuthenticatedExamsExamIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/results/': {
+      id: '/_authenticated/results/'
+      path: '/results'
+      fullPath: '/results/'
+      preLoaderRoute: typeof AuthenticatedResultsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/results/$attemptId': {
+      id: '/_authenticated/results/$attemptId'
+      path: '/results/$attemptId'
+      fullPath: '/results/$attemptId'
+      preLoaderRoute: typeof AuthenticatedResultsAttemptIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/settings/accessibility': {
+      id: '/_authenticated/settings/accessibility'
+      path: '/settings/accessibility'
+      fullPath: '/settings/accessibility'
+      preLoaderRoute: typeof AuthenticatedSettingsAccessibilityRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/settings/voice': {
+      id: '/_authenticated/settings/voice'
+      path: '/settings/voice'
+      fullPath: '/settings/voice'
+      preLoaderRoute: typeof AuthenticatedSettingsVoiceRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/submitted/$attemptId': {
+      id: '/_authenticated/submitted/$attemptId'
+      path: '/submitted/$attemptId'
+      fullPath: '/submitted/$attemptId'
+      preLoaderRoute: typeof AuthenticatedSubmittedAttemptIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/teacher/students': {
+      id: '/_authenticated/teacher/students'
+      path: '/teacher/students'
+      fullPath: '/teacher/students'
+      preLoaderRoute: typeof AuthenticatedTeacherStudentsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/teacher/exams/': {
+      id: '/_authenticated/teacher/exams/'
+      path: '/teacher/exams'
+      fullPath: '/teacher/exams/'
+      preLoaderRoute: typeof AuthenticatedTeacherExamsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/teacher/exams/new': {
+      id: '/_authenticated/teacher/exams/new'
+      path: '/teacher/exams/new'
+      fullPath: '/teacher/exams/new'
+      preLoaderRoute: typeof AuthenticatedTeacherExamsNewRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/teacher/review/$attemptId': {
+      id: '/_authenticated/teacher/review/$attemptId'
+      path: '/teacher/review/$attemptId'
+      fullPath: '/teacher/review/$attemptId'
+      preLoaderRoute: typeof AuthenticatedTeacherReviewAttemptIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/teacher/exams/$examId/': {
+      id: '/_authenticated/teacher/exams/$examId/'
+      path: '/teacher/exams/$examId'
+      fullPath: '/teacher/exams/$examId/'
+      preLoaderRoute: typeof AuthenticatedTeacherExamsExamIdIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/teacher/exams/$examId/live': {
+      id: '/_authenticated/teacher/exams/$examId/live'
+      path: '/teacher/exams/$examId/live'
+      fullPath: '/teacher/exams/$examId/live'
+      preLoaderRoute: typeof AuthenticatedTeacherExamsExamIdLiveRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/teacher/exams/$examId/results': {
+      id: '/_authenticated/teacher/exams/$examId/results'
+      path: '/teacher/exams/$examId/results'
+      fullPath: '/teacher/exams/$examId/results'
+      preLoaderRoute: typeof AuthenticatedTeacherExamsExamIdResultsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAccountStatusRoute: typeof AuthenticatedAccountStatusRoute
+  AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedHistoryRoute: typeof AuthenticatedHistoryRoute
+  AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
+  AuthenticatedSupportRoute: typeof AuthenticatedSupportRoute
+  AuthenticatedAdminActivityRoute: typeof AuthenticatedAdminActivityRoute
+  AuthenticatedAdminExamsRoute: typeof AuthenticatedAdminExamsRoute
+  AuthenticatedAdminFeedbackRoute: typeof AuthenticatedAdminFeedbackRoute
+  AuthenticatedAdminSettingsRoute: typeof AuthenticatedAdminSettingsRoute
+  AuthenticatedAdminUsersRoute: typeof AuthenticatedAdminUsersRoute
+  AuthenticatedAttemptAttemptIdRoute: typeof AuthenticatedAttemptAttemptIdRoute
+  AuthenticatedExamsExamIdRoute: typeof AuthenticatedExamsExamIdRoute
+  AuthenticatedResultsAttemptIdRoute: typeof AuthenticatedResultsAttemptIdRoute
+  AuthenticatedSettingsAccessibilityRoute: typeof AuthenticatedSettingsAccessibilityRoute
+  AuthenticatedSettingsVoiceRoute: typeof AuthenticatedSettingsVoiceRoute
+  AuthenticatedSubmittedAttemptIdRoute: typeof AuthenticatedSubmittedAttemptIdRoute
+  AuthenticatedTeacherStudentsRoute: typeof AuthenticatedTeacherStudentsRoute
+  AuthenticatedExamsIndexRoute: typeof AuthenticatedExamsIndexRoute
+  AuthenticatedResultsIndexRoute: typeof AuthenticatedResultsIndexRoute
+  AuthenticatedTeacherExamsNewRoute: typeof AuthenticatedTeacherExamsNewRoute
+  AuthenticatedTeacherReviewAttemptIdRoute: typeof AuthenticatedTeacherReviewAttemptIdRoute
+  AuthenticatedTeacherExamsIndexRoute: typeof AuthenticatedTeacherExamsIndexRoute
+  AuthenticatedTeacherExamsExamIdLiveRoute: typeof AuthenticatedTeacherExamsExamIdLiveRoute
+  AuthenticatedTeacherExamsExamIdResultsRoute: typeof AuthenticatedTeacherExamsExamIdResultsRoute
+  AuthenticatedTeacherExamsExamIdIndexRoute: typeof AuthenticatedTeacherExamsExamIdIndexRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAccountStatusRoute: AuthenticatedAccountStatusRoute,
+  AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedHistoryRoute: AuthenticatedHistoryRoute,
+  AuthenticatedProfileRoute: AuthenticatedProfileRoute,
+  AuthenticatedSupportRoute: AuthenticatedSupportRoute,
+  AuthenticatedAdminActivityRoute: AuthenticatedAdminActivityRoute,
+  AuthenticatedAdminExamsRoute: AuthenticatedAdminExamsRoute,
+  AuthenticatedAdminFeedbackRoute: AuthenticatedAdminFeedbackRoute,
+  AuthenticatedAdminSettingsRoute: AuthenticatedAdminSettingsRoute,
+  AuthenticatedAdminUsersRoute: AuthenticatedAdminUsersRoute,
+  AuthenticatedAttemptAttemptIdRoute: AuthenticatedAttemptAttemptIdRoute,
+  AuthenticatedExamsExamIdRoute: AuthenticatedExamsExamIdRoute,
+  AuthenticatedResultsAttemptIdRoute: AuthenticatedResultsAttemptIdRoute,
+  AuthenticatedSettingsAccessibilityRoute:
+    AuthenticatedSettingsAccessibilityRoute,
+  AuthenticatedSettingsVoiceRoute: AuthenticatedSettingsVoiceRoute,
+  AuthenticatedSubmittedAttemptIdRoute: AuthenticatedSubmittedAttemptIdRoute,
+  AuthenticatedTeacherStudentsRoute: AuthenticatedTeacherStudentsRoute,
+  AuthenticatedExamsIndexRoute: AuthenticatedExamsIndexRoute,
+  AuthenticatedResultsIndexRoute: AuthenticatedResultsIndexRoute,
+  AuthenticatedTeacherExamsNewRoute: AuthenticatedTeacherExamsNewRoute,
+  AuthenticatedTeacherReviewAttemptIdRoute:
+    AuthenticatedTeacherReviewAttemptIdRoute,
+  AuthenticatedTeacherExamsIndexRoute: AuthenticatedTeacherExamsIndexRoute,
+  AuthenticatedTeacherExamsExamIdLiveRoute:
+    AuthenticatedTeacherExamsExamIdLiveRoute,
+  AuthenticatedTeacherExamsExamIdResultsRoute:
+    AuthenticatedTeacherExamsExamIdResultsRoute,
+  AuthenticatedTeacherExamsExamIdIndexRoute:
+    AuthenticatedTeacherExamsExamIdIndexRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
+  ForgotPasswordRoute: ForgotPasswordRoute,
+  RegisterRoute: RegisterRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

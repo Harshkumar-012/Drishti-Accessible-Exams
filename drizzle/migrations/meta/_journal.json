@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798135644977,
+      "tag": "0000_drishti_core_schema",
+      "breakpoints": true
+    }
+  ]
+}
