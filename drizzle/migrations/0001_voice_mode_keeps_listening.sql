@@ -1,0 +1,2 @@
+ALTER TABLE public.accessibility_preferences ALTER COLUMN continuous_listening SET DEFAULT true;
+UPDATE public.accessibility_preferences SET continuous_listening = true WHERE continuous_listening = false;

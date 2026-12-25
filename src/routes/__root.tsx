@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { PrefsProvider } from "@/components/prefs-provider";
+import { GlobalVoiceCommands } from "@/components/global-voice";
 import { VoiceProvider } from "@/components/voice-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -142,6 +143,7 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <PrefsProvider>
         <VoiceProvider>
+          <GlobalVoiceCommands />
           <Outlet />
           <Toaster position="top-center" closeButton />
         </VoiceProvider>

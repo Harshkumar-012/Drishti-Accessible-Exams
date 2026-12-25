@@ -24,7 +24,7 @@ export const DEFAULT_PREFS: Prefs = {
   spacing: "normal",
   reduced_motion: false,
   voice_enabled: true,
-  continuous_listening: false,
+  continuous_listening: true,
   auto_read: true,
   confirm_actions: true,
   speech_rate: 1,

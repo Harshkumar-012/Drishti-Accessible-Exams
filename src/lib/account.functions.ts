@@ -152,3 +152,13 @@ export const translateText = createServerFn({ method: "POST" })
     const text = await aiText(`Translate the exam instructions the user sends into ${data.language}. Keep the meaning exact, keep quoted voice commands in English, and reply with the translation only.`, exam.instructions);
     return { text: text.trim() };
   });
+
+/** Stores the voice language chosen from the voice controls or by a spoken command. */
+export const setMyLanguage = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d) => z.object({ language: z.enum(["en-IN", "hi-IN"]) }).parse(d))
+  .handler(async ({ data, context }) => {
+    const { error } = await db.from("profiles").update({ language: data.language, updated_at: new Date().toISOString() }).eq("id", context.userId);
+    if (error) throw new Error("Could not save your language.");
+    return { ok: true };
+  });

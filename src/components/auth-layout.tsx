@@ -3,6 +3,7 @@ import { Volume2 } from "lucide-react";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "./ui-bits";
+import { VoiceDock } from "./voice-panel";
 import { useVoice } from "./voice-provider";
 
 export function AuthLayout({ title, subtitle, guide, children, footer }: { title: string; subtitle: string; guide: string; children: ReactNode; footer?: ReactNode }) {
@@ -30,6 +31,7 @@ export function AuthLayout({ title, subtitle, guide, children, footer }: { title
             <Volume2 aria-hidden="true" />
             Read this page aloud
           </Button>
+          <VoiceDock className="mt-5" />
           <div className="mt-6">{children}</div>
           {footer && <div className="mt-6 text-base text-muted-foreground">{footer}</div>}
         </div>

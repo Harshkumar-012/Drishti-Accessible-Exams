@@ -77,7 +77,7 @@ function ExamIntro() {
       else void speak(exam.state === "completed" ? "You have already submitted this exam." : exam.state === "upcoming" ? "This exam has not opened yet." : "This exam is closed.");
       return true;
     }
-    if (command.type === "read") {
+    if (command.type === "read" || command.type === "read_instructions") {
       void speak(summary);
       return true;
     }

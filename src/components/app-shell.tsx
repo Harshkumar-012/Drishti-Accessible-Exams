@@ -10,11 +10,13 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTr
 import { useMe } from "@/hooks/use-me";
 import { supabase } from "@/integrations/supabase/client";
 import { askAssistant, listNotifications, markNotificationsRead } from "@/lib/account.functions";
-import { PORTAL_HELP, type NavTarget } from "@/lib/voice-commands";
+import { PORTAL_HELP, PORTAL_HELP_HI, type NavTarget } from "@/lib/voice-commands";
 import { cn } from "@/lib/utils";
 import { usePrefs } from "./prefs-provider";
 import { formatDate, Logo } from "./ui-bits";
 import { MicButton, VoicePanel } from "./voice-panel";
+import { useSavePrefs } from "@/hooks/use-me";
+import { setMyLanguage } from "@/lib/account.functions";
 import { useVoice, useVoiceHandler } from "./voice-provider";
 
 type NavPath =
@@ -151,7 +153,20 @@ export function AppShell({ children }: { children: ReactNode }) {
   const location = useLocation();
   const navigate = useNavigate();
   const { setPrefs, setLanguage } = usePrefs();
-  const { speak } = useVoice();
+  const { speak, pick, setPersist } = useVoice();
+  // Speed and language changed by voice or from the voice controls are stored on the account.
+  const savePrefs = useSavePrefs();
+  const saveLanguage = useServerFn(setMyLanguage);
+  useEffect(
+    () =>
+      setPersist({
+        prefs: savePrefs,
+        language: (code) => {
+          saveLanguage({ data: { language: code } }).catch(() => undefined);
+        },
+      }),
+    [setPersist, savePrefs, saveLanguage],
+  );
   const signOut = useSignOut();
   const ask = useServerFn(askAssistant);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -207,7 +222,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       return true;
     }
     if (command.type === "help") {
-      void speak(PORTAL_HELP);
+      void speak(pick(PORTAL_HELP, PORTAL_HELP_HI));
       return true;
     }
     if (command.type === "unknown" && /^(how|what|where|when|why|can|could|do|does|is|tell|explain)\b/i.test(heard)) {

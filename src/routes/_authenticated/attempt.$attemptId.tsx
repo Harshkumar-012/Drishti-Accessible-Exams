@@ -17,7 +17,7 @@ import { explainQuestion, getAttemptSession, saveAnswer, setAttemptPaused, submi
 import { dueAnnouncement, formatClock, spokenRemaining } from "@/lib/timer";
 import { QUESTION_TYPE_LABEL } from "@/lib/types";
 import { cn } from "@/lib/utils";
-import { EXAM_HELP, parseCommand, type VoiceCommand } from "@/lib/voice-commands";
+import { EXAM_HELP, EXAM_HELP_HI, parseCommand, type VoiceCommand } from "@/lib/voice-commands";
 
 export const Route = createFileRoute("/_authenticated/attempt/$attemptId")({
   head: () => ({ meta: [{ title: "Exam in progress – DRISHTI" }, { name: "description", content: "Live accessible examination." }, { name: "robots", content: "noindex" }] }),
@@ -55,7 +55,8 @@ function ExamRunner({ session }: { session: Session }) {
   const { attemptId, exam, questions } = session;
   const navigate = useNavigate();
   const { prefs } = usePrefs();
-  const { speak, announce, stopSpeaking, startListening, listening, setKeepListening, sttSupported } = useVoice();
+  const { speak, announce, stopSpeaking, startListening, listening, setKeepListening, sttSupported, pick } = useVoice();
+  const timeLeft = useCallback((seconds: number) => spokenRemaining(seconds, pick("en", "hi") === "hi"), [pick]);
 
   const [index, setIndex] = useState(() => Math.min(session.currentPosition, Math.max(0, questions.length - 1)));
   const [answers, setAnswers] = useState<Record<string, LocalAnswer>>(() => Object.fromEntries(session.answers.map((a) => [a.questionId, { text: a.text, bookmarked: a.bookmarked }])));
@@ -136,16 +137,19 @@ function ExamRunner({ session }: { session: Session }) {
       const q = questions[i];
       if (!q) return "";
       const a = answersRef.current[q.id];
-      const parts = [`Question ${i + 1} of ${questions.length}. ${QUESTION_TYPE_LABEL[q.type] ?? "Question"}, ${q.marks} ${q.marks === 1 ? "mark" : "marks"}.`, q.text];
-      if (withOptions && q.type === "mcq") parts.push(q.options.map((o) => `Option ${o.key}: ${o.text}.`).join(" "));
-      if (q.type === "true_false") parts.push("Say select true, or select false.");
-      if (q.type === "fill_blank") parts.push("Say answer, followed by the missing word.");
-      if (q.type === "descriptive") parts.push("Say start dictation to speak your answer.");
+      const parts = [
+        pick(`Question ${i + 1} of ${questions.length}. ${QUESTION_TYPE_LABEL[q.type] ?? "Question"}, ${q.marks} ${q.marks === 1 ? "mark" : "marks"}.`, `प्रश्न ${i + 1}, कुल ${questions.length} में से। ${q.marks} अंक।`),
+        q.text,
+      ];
+      if (withOptions && q.type === "mcq") parts.push(q.options.map((o) => pick(`Option ${o.key}: ${o.text}.`, `विकल्प ${o.key}: ${o.text}।`)).join(" "));
+      if (q.type === "true_false") parts.push(pick("Say select true, or select false.", "सही चुनें, या गलत चुनें बोलें।"));
+      if (q.type === "fill_blank") parts.push(pick("Say answer, followed by the missing word.", "उत्तर है बोलकर छूटा हुआ शब्द बताएं।"));
+      if (q.type === "descriptive") parts.push(pick("Say start dictation to speak your answer.", "अपना उत्तर बोलने के लिए, डिक्टेशन शुरू करें बोलें।"));
       if (a?.text.trim()) {
-        const chosen = q.type === "mcq" ? `option ${a.text}, ${q.options.find((o) => o.key === a.text)?.text ?? ""}` : a.text;
-        parts.push(`Your saved answer is: ${chosen}.`);
-      }
-      if (a?.bookmarked) parts.push("This question is bookmarked.");
+        const chosen = q.type === "mcq" ? `${pick("option", "विकल्प")} ${a.text}, ${q.options.find((o) => o.key === a.text)?.text ?? ""}` : a.text;
+        parts.push(pick(`This question is answered. Your saved answer is: ${chosen}.`, `इस प्रश्न का उत्तर दिया जा चुका है। आपका उत्तर है: ${chosen}।`));
+      } else parts.push(pick("This question is not answered yet.", "इस प्रश्न का उत्तर अभी नहीं दिया गया है।"));
+      if (a?.bookmarked) parts.push(pick("This question is bookmarked.", "यह प्रश्न बुकमार्क किया गया है।"));
       return parts.join(" ");
     },
     [questions],
@@ -154,7 +158,12 @@ function ExamRunner({ session }: { session: Session }) {
   const goTo = useCallback(
     (i: number, viaVoice = false) => {
       if (i < 0 || i >= questions.length) {
-        void speak(i < 0 ? "This is the first question." : `This is the last question. You have answered ${questions.filter((q) => answersRef.current[q.id]?.text.trim()).length} of ${questions.length}. Say submit exam when you are ready.`);
+        const done = questions.filter((q) => answersRef.current[q.id]?.text.trim()).length;
+        void speak(
+          i < 0
+            ? pick("This is the first question.", "यह पहला प्रश्न है।")
+            : pick(`This is the last question. You have answered ${done} of ${questions.length}. Say submit exam when you are ready.`, `यह आखिरी प्रश्न है। आपने ${questions.length} में से ${done} के उत्तर दिए हैं। तैयार होने पर परीक्षा जमा करें बोलें।`),
+        );
         return;
       }
       void flush();
@@ -170,39 +179,45 @@ function ExamRunner({ session }: { session: Session }) {
   const statusText = useCallback((): string => {
     const unanswered = questions.map((q, i) => (answersRef.current[q.id]?.text.trim() ? null : i + 1)).filter((n): n is number => n !== null);
     const marked = questions.map((q, i) => (answersRef.current[q.id]?.bookmarked ? i + 1 : null)).filter((n): n is number => n !== null);
-    return (
-      `You are on question ${indexRef.current + 1} of ${questions.length}. ${questions.length - unanswered.length} answered. ` +
-      (unanswered.length ? `Not answered: ${unanswered.length === 1 ? "question" : "questions"} ${unanswered.join(", ")}. ` : "All questions are answered. ") +
-      (marked.length ? `Bookmarked: ${marked.join(", ")}. ` : "")
+    const answered = questions.map((_, i) => i + 1).filter((n) => !unanswered.includes(n));
+    return pick(
+      `You are on question ${indexRef.current + 1} of ${questions.length}. ` +
+        (answered.length ? `Answered: ${answered.length === 1 ? "question" : "questions"} ${answered.join(", ")}. ` : "No questions are answered yet. ") +
+        (unanswered.length ? `Not answered: ${unanswered.length === 1 ? "question" : "questions"} ${unanswered.join(", ")}. ` : "All questions are answered. ") +
+        (marked.length ? `Bookmarked: ${marked.join(", ")}. ` : ""),
+      `आप प्रश्न ${indexRef.current + 1} पर हैं, कुल ${questions.length} में से। ` +
+        (answered.length ? `उत्तर दिए गए प्रश्न: ${answered.join(", ")}। ` : "अभी किसी प्रश्न का उत्तर नहीं दिया गया है। ") +
+        (unanswered.length ? `बिना उत्तर के प्रश्न: ${unanswered.join(", ")}। ` : "सभी प्रश्नों के उत्तर दिए जा चुके हैं। ") +
+        (marked.length ? `बुकमार्क किए गए प्रश्न: ${marked.join(", ")}। ` : ""),
     );
-  }, [questions]);
+  }, [questions, pick]);
 
   const selectOption = useCallback(
     (option: string) => {
       const q = questions[indexRef.current];
       if (!q) return;
       if (pausedRef.current) {
-        void speak("The exam is paused. Say resume to continue.");
+        void speak(pick("The exam is paused. Say resume to continue.", "परीक्षा रुकी हुई है। जारी रखने के लिए रिज़्यूम बोलें।"));
         return;
       }
       if (q.type === "mcq") {
         const o = q.options.find((x) => x.key === option);
         if (!o) {
-          void speak(`This question has options ${q.options.map((x) => x.key).join(", ")}.`);
+          void speak(pick(`This question has options ${q.options.map((x) => x.key).join(", ")}.`, `इस प्रश्न में ये विकल्प हैं: ${q.options.map((x) => x.key).join(", ")}।`));
           return;
         }
         update(q.id, { text: o.key }, true);
-        void speak(`Option ${o.key}, ${o.text}, selected and saved.`);
+        void speak(pick(`Option ${o.key}, ${o.text}, selected and saved.`, `विकल्प ${o.key}, ${o.text}, चुना और सहेजा गया।`));
       } else if (q.type === "true_false") {
         const value = option === "true" || option === "A" ? "true" : option === "false" || option === "B" ? "false" : null;
         if (!value) {
-          void speak("Say select true, or select false.");
+          void speak(pick("Say select true, or select false.", "सही चुनें, या गलत चुनें बोलें।"));
           return;
         }
         update(q.id, { text: value }, true);
-        void speak(`${value === "true" ? "True" : "False"} selected and saved.`);
+        void speak(pick(`${value === "true" ? "True" : "False"} selected and saved.`, `${value === "true" ? "सही" : "गलत"} चुना और सहेजा गया।`));
       } else {
-        void speak("This question needs a spoken or typed answer. Say start dictation, or say answer followed by your answer.");
+        void speak(pick("This question needs a spoken or typed answer. Say start dictation, or say answer followed by your answer.", "इस प्रश्न के लिए बोला या लिखा हुआ उत्तर चाहिए। डिक्टेशन शुरू करें बोलें, या उत्तर है बोलकर अपना उत्तर बताएं।"));
       }
     },
     [questions, speak, update],
@@ -211,7 +226,6 @@ function ExamRunner({ session }: { session: Session }) {
   const stopDictation = useCallback(() => {
     setDictating(false);
     dictatingRef.current = false;
-    setKeepListening(false);
     void flush();
     const q = questions[indexRef.current];
     const text = q ? (answersRef.current[q.id]?.text ?? "") : "";
@@ -245,7 +259,7 @@ function ExamRunner({ session }: { session: Session }) {
       await flush();
       try {
         await submitAttempt({ data: { attemptId, auto } });
-        void speak(auto ? "Time is up. Your exam was submitted automatically with all saved answers." : "Your exam has been submitted.");
+        void speak(auto ? pick("Time is up. Your exam was submitted automatically with all saved answers.", "समय समाप्त हो गया। आपकी परीक्षा सभी सहेजे गए उत्तरों के साथ अपने आप जमा हो गई है।") : pick("Your exam has been submitted.", "आपकी परीक्षा जमा हो गई है।"));
         void navigate({ to: "/submitted/$attemptId", params: { attemptId }, replace: true });
       } catch (e) {
         finished.current = false;
@@ -261,7 +275,12 @@ function ExamRunner({ session }: { session: Session }) {
   const askSubmit = useCallback(() => {
     setConfirmOpen(true);
     const left = questions.length - questions.filter((q) => answersRef.current[q.id]?.text.trim()).length;
-    void speak(`${left ? `${left} ${left === 1 ? "question is" : "questions are"} not answered. ` : "All questions are answered. "}After submitting you cannot change your answers. Say confirm to submit, or cancel to go back.`);
+    void speak(
+      pick(
+        `${left ? `${left} ${left === 1 ? "question is" : "questions are"} not answered. ` : "All questions are answered. "}After submitting you cannot change your answers. Say confirm submission to submit, or cancel to go back.`,
+        `${left ? `${left} प्रश्नों के उत्तर नहीं दिए गए हैं। ` : "सभी प्रश्नों के उत्तर दिए जा चुके हैं। "}जमा करने के बाद आप उत्तर नहीं बदल सकते। जमा करने के लिए पुष्टि करें बोलें, या वापस जाने के लिए रद्द करें बोलें।`,
+      ),
+    );
   }, [questions, speak]);
 
   const togglePause = useCallback(
@@ -325,11 +344,11 @@ function ExamRunner({ session }: { session: Session }) {
         return true;
       }
       if (confirmOpen) {
-        if (command.type === "confirm" || command.type === "submit") void submit(false);
+        if (command.type === "confirm") void submit(false);
         else if (command.type === "cancel" || command.type === "previous") {
           setConfirmOpen(false);
-          void speak("Cancelled. You are back in the exam.");
-        } else void speak("Say confirm to submit, or cancel to go back.");
+          void speak(pick("Cancelled. Nothing was submitted. You are back in the exam.", "रद्द किया गया। कुछ जमा नहीं हुआ। आप परीक्षा में वापस हैं।"));
+        } else void speak(pick("Nothing was submitted. Say confirm submission to submit, or cancel to go back.", "कुछ जमा नहीं हुआ। जमा करने के लिए पुष्टि करें बोलें, या वापस जाने के लिए रद्द करें बोलें।"));
         return true;
       }
       switch (command.type) {
@@ -338,7 +357,7 @@ function ExamRunner({ session }: { session: Session }) {
           void speak(describe(indexRef.current));
           return true;
         case "read_options":
-          void speak(q?.type === "mcq" ? q.options.map((o) => `Option ${o.key}: ${o.text}.`).join(" ") : "This question has no options.");
+          void speak(q?.type === "mcq" ? q.options.map((o) => pick(`Option ${o.key}: ${o.text}.`, `विकल्प ${o.key}: ${o.text}।`)).join(" ") : pick("This question has no options.", "इस प्रश्न में कोई विकल्प नहीं है।"));
           return true;
         case "next":
           goTo(indexRef.current + 1, true);
@@ -359,7 +378,7 @@ function ExamRunner({ session }: { session: Session }) {
             const again = parseCommand(`select ${command.text}`);
             if (again.type === "select") selectOption(again.option);
             else void speak("Say select, followed by the option.");
-          } else if (pausedRef.current) void speak("The exam is paused. Say resume to continue.");
+          } else if (pausedRef.current) void speak(pick("The exam is paused. Say resume to continue.", "परीक्षा रुकी हुई है। जारी रखने के लिए रिज़्यूम बोलें।"));
           else {
             update(q.id, { text: command.text }, true);
             void speak(`Answer saved: ${command.text}`);
@@ -389,17 +408,17 @@ function ExamRunner({ session }: { session: Session }) {
           }
           return true;
         case "time":
-          void speak(pausedRef.current ? `The exam is paused. ${spokenRemaining(prevRemaining.current)}.` : `${spokenRemaining(prevRemaining.current)}.`);
+          void speak(`${pausedRef.current ? pick("The exam is paused. ", "परीक्षा रुकी हुई है। ") : ""}${timeLeft(prevRemaining.current)}.`);
           return true;
         case "status":
-          void speak(`${statusText()} ${spokenRemaining(prevRemaining.current)}.`);
+          void speak(`${statusText()} ${timeLeft(prevRemaining.current)}.`);
           return true;
         case "submit":
           askSubmit();
           return true;
         case "confirm":
         case "cancel":
-          void speak("There is nothing to confirm. Say submit exam when you want to finish.");
+          void speak(pick("There is nothing to confirm. Say submit exam when you want to finish.", "पुष्टि करने के लिए कुछ नहीं है। समाप्त करने के लिए परीक्षा जमा करें बोलें।"));
           return true;
         case "pause":
           void togglePause(true);
@@ -411,14 +430,35 @@ function ExamRunner({ session }: { session: Session }) {
           void explain();
           return true;
         case "help":
-          void speak(EXAM_HELP + (isPractice ? " In practice sets you can also say explain." : ""));
+          void speak(pick(EXAM_HELP + (isPractice ? " In practice sets you can also say explain." : ""), EXAM_HELP_HI));
           return true;
         case "navigate":
         case "logout":
-          void speak("You are in an exam. Submit the exam before leaving this page.");
+          void speak(pick("You are in an exam. Submit the exam before leaving this page.", "आप परीक्षा में हैं। इस पेज को छोड़ने से पहले परीक्षा जमा करें।"));
           return true;
         case "read_page":
-          void speak(`${exam.title}. ${statusText()} ${spokenRemaining(prevRemaining.current)}.`);
+          void speak(`${exam.title}. ${statusText()} ${timeLeft(prevRemaining.current)}.`);
+          return true;
+        case "change_answer": {
+          if (!q) return true;
+          const has = answersRef.current[q.id]?.text.trim() ?? "";
+          if (q.type === "mcq" || q.type === "true_false") {
+            void speak(
+              pick(
+                `${has ? `Your current answer is ${has}. ` : "You have not answered this question yet. "}Say select, followed by the new option. ${q.type === "mcq" ? q.options.map((o) => `Option ${o.key}: ${o.text}.`).join(" ") : "The options are true and false."}`,
+                `${has ? `आपका अभी का उत्तर ${has} है। ` : "आपने अभी इस प्रश्न का उत्तर नहीं दिया है। "}नया विकल्प चुनने के लिए विकल्प का नाम लेकर चुनें बोलें। ${q.type === "mcq" ? q.options.map((o) => `विकल्प ${o.key}: ${o.text}।`).join(" ") : "विकल्प हैं सही और गलत।"}`,
+              ),
+            );
+          } else void speak(pick("Say answer, followed by your new answer, or say start dictation.", "उत्तर है बोलकर नया उत्तर बताएं, या डिक्टेशन शुरू करें बोलें।"));
+          return true;
+        }
+        case "read_instructions":
+          void speak(
+            pick(
+              `${exam.title}. This exam has ${questions.length} questions. ${timeLeft(prevRemaining.current)}. I read each question and its options. Say select option A, B, C or D to answer. Answers are saved automatically, and you can change them until you submit. Say next question or previous question to move. To finish, say submit exam, then confirm submission.`,
+              `${exam.title}। इस परीक्षा में ${questions.length} प्रश्न हैं। ${timeLeft(prevRemaining.current)}। मैं हर प्रश्न और उसके विकल्प पढ़ूंगी। उत्तर देने के लिए विकल्प ए, बी, सी या डी चुनें बोलें। उत्तर अपने आप सहेजे जाते हैं, और जमा करने तक बदले जा सकते हैं। आगे या पीछे जाने के लिए अगला प्रश्न या पिछला प्रश्न बोलें। समाप्त करने के लिए परीक्षा जमा करें, फिर पुष्टि करें बोलें।`,
+            ),
+          );
           return true;
         default:
           return false;
@@ -438,7 +478,10 @@ function ExamRunner({ session }: { session: Session }) {
       prevRemaining.current = left;
       setRemaining(left);
       if (due) {
-        const message = due.kind === "warning" ? `Warning. ${due.minutes} ${due.minutes === 1 ? "minute" : "minutes"} remaining.` : `${due.minutes} minutes remaining.`;
+        const message = pick(
+          due.kind === "warning" ? `Warning. ${due.minutes} ${due.minutes === 1 ? "minute" : "minutes"} remaining.` : `${due.minutes} minutes remaining.`,
+          due.kind === "warning" ? `चेतावनी। ${due.minutes} मिनट शेष हैं।` : `${due.minutes} मिनट शेष हैं।`,
+        );
         void speak(message, { interrupt: false });
         announce(message, due.kind === "warning");
         if (due.kind === "warning") toast.warning(message);
@@ -482,7 +525,14 @@ function ExamRunner({ session }: { session: Session }) {
 
   // Opening announcement, leaving warning and a last save when the tab is hidden.
   useEffect(() => {
-    void speak(`${exam.title} has started. ${spokenRemaining(prevRemaining.current)}. ${describe(indexRef.current)} Say help at any time to hear the commands.`);
+    void speak(
+      pick(
+        `${exam.title} has started. ${timeLeft(prevRemaining.current)}. ${describe(indexRef.current)} Say help at any time to hear the commands.`,
+        `${exam.title} शुरू हो गई है। ${timeLeft(prevRemaining.current)}। ${describe(indexRef.current)} आदेश सुनने के लिए कभी भी मदद बोलें।`,
+      ),
+    );
+    // The microphone stays on between commands for the whole exam.
+    setKeepListening(true);
     const beforeUnload = (e: BeforeUnloadEvent) => {
       if (!finished.current) e.preventDefault();
     };
@@ -654,7 +704,7 @@ function ExamRunner({ session }: { session: Session }) {
 
             <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-border pt-5">
               <Button type="button" variant="outline" onClick={() => void speak(describe(index), { force: true })}>
-                <Volume2 aria-hidden="true" /> Read question
+                <Volume2 aria-hidden="true" /> Repeat question
               </Button>
               <Button type="button" variant="outline" aria-pressed={current.bookmarked} onClick={() => update(question.id, { bookmarked: !current.bookmarked }, true)}>
                 {current.bookmarked ? <BookmarkCheck aria-hidden="true" /> : <Bookmark aria-hidden="true" />}

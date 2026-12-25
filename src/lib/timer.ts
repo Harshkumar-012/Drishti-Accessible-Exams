@@ -28,13 +28,19 @@ export function formatClock(totalSeconds: number): string {
   return h > 0 ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
 }
 
-export function spokenRemaining(totalSeconds: number): string {
+export function spokenRemaining(totalSeconds: number, hindi = false): string {
   const s = Math.max(0, Math.floor(totalSeconds));
-  if (s === 0) return "No time remaining";
+  if (s === 0) return hindi ? "समय समाप्त हो गया है" : "No time remaining";
   const h = Math.floor(s / 3600);
   const m = Math.floor((s % 3600) / 60);
   const sec = s % 60;
   const parts: string[] = [];
+  if (hindi) {
+    if (h) parts.push(`${h} घंटे`);
+    if (m) parts.push(`${m} मिनट`);
+    if (!h && (m < 5 || !m) && sec) parts.push(`${sec} सेकंड`);
+    return `${parts.join(" और ")} शेष हैं`;
+  }
   if (h) parts.push(`${h} ${h === 1 ? "hour" : "hours"}`);
   if (m) parts.push(`${m} ${m === 1 ? "minute" : "minutes"}`);
   if (!h && (m < 5 || !m) && sec) parts.push(`${sec} ${sec === 1 ? "second" : "seconds"}`);

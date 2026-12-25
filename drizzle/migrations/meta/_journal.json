@@ -8,6 +8,13 @@
       "when": 1798135644977,
       "tag": "0000_drishti_core_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798169263160,
+      "tag": "0001_voice_mode_keeps_listening",
+      "breakpoints": true
     }
   ]
 }
