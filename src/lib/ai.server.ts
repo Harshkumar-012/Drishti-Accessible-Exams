@@ -1,50 +1,119 @@
-import { GatewayError, streamResponse } from "@lovable.dev/ai-gateway";
-
 type JsonSchema = Record<string, unknown>;
 
-function friendly(err: unknown): Error {
-  if (err instanceof GatewayError) {
-    console.error("AI gateway error", err.code, err.httpStatus, err.message);
-    if (err.httpStatus === 402) return new Error("AI credits have run out for this workspace. Please add credits and try again.");
-    if (err.httpStatus === 429) return new Error("The AI service is busy. Please wait a moment and try again.");
-    return new Error("The AI service could not complete this request. Please try again.");
+function friendly(status?: number): Error {
+  if (status === 429) {
+    return new Error(
+      "AI service is busy or quota exceeded. Please try again later."
+    );
   }
-  console.error("AI error", err);
-  return new Error("The AI service could not complete this request. Please try again.");
+
+  return new Error(
+    "The AI service could not complete this request. Please try again."
+  );
 }
 
-async function run(system: string, user: string, format?: { name: string; schema: JsonSchema }): Promise<string> {
+async function run(
+  system: string,
+  user: string,
+  format?: { name: string; schema: JsonSchema }
+): Promise<string> {
+  const apiKey = process.env.GEMINI_API_KEY;
+
+  const model =
+    process.env.GEMINI_MODEL || "gemini-2.5-flash";
+
+  if (!apiKey) {
+    throw new Error("GEMINI_API_KEY is missing.");
+  }
+
   try {
-    const stream = await streamResponse({
-      model: "openai/gpt-6-astra",
-      input: [
-        { role: "system", content: system },
-        { role: "user", content: user },
-      ],
-      ...(format ? { text: { format: { type: "json_schema" as const, name: format.name, schema: format.schema, strict: true } } } : {}),
-    });
-    let text = "";
-    let completed = false;
-    for await (const ev of stream) {
-      if (ev.type === "response.output_text.delta") text += ev.delta;
-      if (ev.type === "response.completed") completed = true;
+    const response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+      {
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey,
+        },
+
+        body: JSON.stringify({
+          systemInstruction: {
+            parts: [{ text: system }],
+          },
+
+          contents: [
+            {
+              role: "user",
+              parts: [{ text: user }],
+            },
+          ],
+
+          ...(format
+            ? {
+                generationConfig: {
+                  responseMimeType: "application/json",
+                  responseJsonSchema: format.schema,
+                },
+              }
+            : {}),
+        }),
+      }
+    );
+
+    if (!response.ok) {
+      console.error("Gemini API error:", response.status);
+      throw friendly(response.status);
     }
-    if (!completed || !text.trim()) throw new Error("incomplete response");
+
+    const data = await response.json();
+
+    const text =
+      data.candidates?.[0]?.content?.parts
+        ?.map((part: { text?: string }) => part.text || "")
+        .join("") || "";
+
+    if (!text.trim()) {
+      throw new Error("Empty Gemini response.");
+    }
+
     return text;
+
   } catch (err) {
-    throw friendly(err);
+    console.error("Gemini error:", err);
+
+    if (err instanceof Error) {
+      throw err;
+    }
+
+    throw friendly();
   }
 }
 
-export function aiText(system: string, user: string): Promise<string> {
+export function aiText(
+  system: string,
+  user: string
+): Promise<string> {
   return run(system, user);
 }
 
-export async function aiJson<T>(system: string, user: string, name: string, schema: JsonSchema): Promise<T> {
-  const text = await run(system, user, { name, schema });
+export async function aiJson<T>(
+  system: string,
+  user: string,
+  name: string,
+  schema: JsonSchema
+): Promise<T> {
+
+  const text = await run(system, user, {
+    name,
+    schema,
+  });
+
   try {
     return JSON.parse(text) as T;
   } catch {
-    throw new Error("The AI service returned an unreadable answer. Please try again.");
+    throw new Error(
+      "The AI service returned an unreadable answer. Please try again."
+    );
   }
 }
