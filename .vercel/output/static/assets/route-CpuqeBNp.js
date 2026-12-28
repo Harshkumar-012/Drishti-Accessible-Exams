@@ -1,0 +1,1 @@
+import{A as e}from"./ui-bits-rxzlfSRa.js";import{t}from"./app-shell-MfySem7y.js";import{J as n}from"./index-jOHdBaor.js";var r=e(),i=()=>(0,r.jsx)(t,{children:(0,r.jsx)(n,{})});export{i as component};

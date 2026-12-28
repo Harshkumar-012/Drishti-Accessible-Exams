@@ -1,0 +1,1 @@
+import{o as e}from"./ui-bits-rxzlfSRa.js";var t=e;export{t as errorComponent};
