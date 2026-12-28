@@ -1,1 +1,0 @@
-function e(e){return e>=90?`Outstanding`:e>=75?`Very good`:e>=60?`Good`:e>=40?`Pass`:`Needs improvement`}export{e as t};

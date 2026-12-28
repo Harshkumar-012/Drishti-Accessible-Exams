@@ -20,8 +20,11 @@ export default defineConfig(({ mode }) => {
       tailwindcss(),
       tanstackStart(),
       nitro({
-  preset: "vercel",
-}),
+    preset: "vercel",
+    externals: {
+      inline: ["tslib"],
+    },
+  }),
       react(),
     ],
 

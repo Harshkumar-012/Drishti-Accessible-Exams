@@ -1,1 +1,0 @@
-import{$ as e,O as t,nt as n}from"./ui-bits-rxzlfSRa.js";var r=n(e(),1);function i(e){let n=t();return r.useCallback(t=>n.navigate({...t,from:t.from??e?.from}),[e?.from,n])}export{i as t};

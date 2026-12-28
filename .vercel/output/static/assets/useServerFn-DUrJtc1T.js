@@ -1,1 +1,0 @@
-import{$ as e,O as t,Y as n,nt as r}from"./ui-bits-rxzlfSRa.js";var i=r(e(),1);function a(e){let r=t();return i.useCallback(async(...t)=>{try{let r=await e(...t);if(n(r))throw r;return r}catch(e){if(n(e))return e.options._fromLocation=r.stores.location.get(),r.navigate(r.resolveRedirect(e).options);throw e}},[r,e])}export{a as t};
