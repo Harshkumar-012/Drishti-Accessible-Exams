@@ -14,7 +14,7 @@ import { saveSystemSettings } from "@/lib/admin.functions";
 import { settingsQuery } from "@/lib/teacher-queries";
 
 export const Route = createFileRoute("/_authenticated/admin/settings")({
-  head: () => ({ meta: [{ title: "Platform settings – DRISHTI" }, { name: "description", content: "Languages, accessibility defaults and system settings." }] }),
+  head: () => ({ meta: [{ title: "Platform settings – स्वरlekh" }, { name: "description", content: "Languages, accessibility defaults and system settings." }] }),
   beforeLoad: ({ context }) => guard(context.queryClient, ["admin"]),
   loader: ({ context }) => context.queryClient.ensureQueryData(settingsQuery),
   component: SettingsPage,

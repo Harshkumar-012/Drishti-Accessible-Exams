@@ -28,7 +28,11 @@ export function AdminDashboard() {
 
   return (
     <>
-      <PageHeader eyebrow="Administrator dashboard" title="Platform overview" description="Accounts, examinations and activity across DRISHTI." />
+      <PageHeader
+  eyebrow="Administrator dashboard"
+  title="Platform overview"
+  description="Accounts, examinations and activity across स्वरlekh."
+/>
       <section aria-label="Totals" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         <StatCard icon={GraduationCap} label="Students" value={t.students} hint={t.suspended ? `${t.suspended} suspended accounts` : "All accounts active"} tone="primary" />
         <StatCard icon={Presentation} label="Teachers" value={t.teachers} hint={`${t.pendingTeachers} awaiting approval`} tone="navy" />

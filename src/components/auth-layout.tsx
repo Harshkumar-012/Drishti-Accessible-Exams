@@ -11,7 +11,7 @@ export function AuthLayout({ title, subtitle, guide, children, footer }: { title
   return (
     <div className="grid min-h-screen lg:grid-cols-[1fr_1.1fr]">
       <aside className="relative hidden flex-col justify-between bg-hero p-10 text-navy-foreground lg:flex">
-        <Link to="/" aria-label="DRISHTI home" className="w-fit rounded-lg">
+        <Link to="/" aria-label="स्वरlekh home" className="w-fit rounded-lg">
           <Logo onDark />
         </Link>
         <div>
@@ -22,7 +22,7 @@ export function AuthLayout({ title, subtitle, guide, children, footer }: { title
       </aside>
       <main id="main" className="flex flex-col justify-center px-5 py-10 sm:px-10">
         <div className="mx-auto w-full max-w-md">
-          <Link to="/" aria-label="DRISHTI home" className="mb-8 inline-block rounded-lg lg:hidden">
+          <Link to="/" aria-label="स्वरlekh home" className="mb-8 inline-block rounded-lg lg:hidden">
             <Logo />
           </Link>
           <h1 className="text-3xl font-extrabold">{title}</h1>

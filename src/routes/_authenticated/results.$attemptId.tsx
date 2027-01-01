@@ -11,7 +11,7 @@ import { gradeLabel } from "@/lib/scoring";
 import { QUESTION_TYPE_LABEL } from "@/lib/types";
 
 export const Route = createFileRoute("/_authenticated/results/$attemptId")({
-  head: () => ({ meta: [{ title: "Result – DRISHTI" }, { name: "description", content: "Your detailed exam result." }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Result – स्वरlekh" }, { name: "description", content: "Your detailed exam result." }, { name: "robots", content: "noindex" }] }),
   beforeLoad: ({ context }) => guard(context.queryClient, ["student"]),
   loader: async ({ context, params }) => {
     const result = await context.queryClient.ensureQueryData(resultQuery(params.attemptId));
@@ -52,7 +52,7 @@ function ResultPage() {
 
   const report = () => {
     const lines = [
-      "DRISHTI – AI Accessible Exam Portal",
+      "स्वरlekh – AI Accessible Exam Portal",
       "RESULT REPORT",
       "",
       `Student: ${me.profile.full_name}`,
@@ -69,7 +69,7 @@ function ResultPage() {
         "",
       ]),
     ];
-    downloadText(`drishti-result-${data.exam.title.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}.txt`, lines.join("\n"));
+    downloadText(`स्वरlekh-result-${data.exam.title.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}.txt`, lines.join("\n"));
   };
 
   return (

@@ -16,7 +16,7 @@ import { listMyFeedback, submitFeedback } from "@/lib/account.functions";
 const myFeedbackQuery = queryOptions({ queryKey: ["feedback", "mine"], queryFn: () => listMyFeedback() });
 
 export const Route = createFileRoute("/_authenticated/support")({
-  head: () => ({ meta: [{ title: "Feedback and support – DRISHTI" }, { name: "description", content: "Send feedback, report a problem or request an accommodation." }] }),
+  head: () => ({ meta: [{ title: "Feedback and support – स्वरlekh" }, { name: "description", content: "Send feedback, report a problem or request an accommodation." }] }),
   beforeLoad: ({ context }) => guard(context.queryClient),
   loader: ({ context }) => context.queryClient.ensureQueryData(myFeedbackQuery),
   component: SupportPage,

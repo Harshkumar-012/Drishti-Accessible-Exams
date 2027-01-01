@@ -7,7 +7,7 @@ import { usePageSummary } from "@/components/voice-provider";
 import { meQuery, useMe } from "@/hooks/use-me";
 
 export const Route = createFileRoute("/_authenticated/account-status")({
-  head: () => ({ meta: [{ title: "Account status – DRISHTI" }, { name: "description", content: "The status of your DRISHTI account." }] }),
+  head: () => ({ meta: [{ title: "Account status – स्वरlekh" }, { name: "description", content: "The status of your स्वरlekh account." }] }),
   beforeLoad: async ({ context }) => {
     const me = await context.queryClient.fetchQuery(meQuery);
     if (!me.suspended && me.role !== "pending") throw redirect({ to: "/dashboard" });

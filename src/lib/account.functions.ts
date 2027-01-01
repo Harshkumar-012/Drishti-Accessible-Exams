@@ -121,7 +121,7 @@ export const listMyFeedback = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => must(await db.from("feedback").select("id, category, subject, message, status, admin_response, created_at").eq("user_id", context.userId).order("created_at", { ascending: false }).limit(50), "Could not load your messages"));
 
-const PORTAL_GUIDE = `You are the DRISHTI voice guide inside an accessible exam portal for blind and visually impaired students.
+const PORTAL_GUIDE = `You are the स्वरlekh voice guide inside an accessible exam portal for blind and visually impaired students.
 Answer in two to four short spoken sentences, plain text only, no lists or symbols.
 You only explain how to use the portal: dashboard, exams, practice sets, results, history, profile, accessibility settings, voice settings, support, and the voice commands
 (read question, next question, previous question, go to question number, select option A, start dictation, save answer, bookmark, time remaining, status, submit exam, help).

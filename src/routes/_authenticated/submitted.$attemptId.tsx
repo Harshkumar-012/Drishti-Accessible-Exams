@@ -9,7 +9,7 @@ import { resultQuery } from "@/lib/queries";
 import { gradeLabel } from "@/lib/scoring";
 
 export const Route = createFileRoute("/_authenticated/submitted/$attemptId")({
-  head: () => ({ meta: [{ title: "Exam submitted – DRISHTI" }, { name: "description", content: "Your exam was submitted." }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Exam submitted – स्वरlekh" }, { name: "description", content: "Your exam was submitted." }, { name: "robots", content: "noindex" }] }),
   beforeLoad: ({ context }) => guard(context.queryClient, ["student"]),
   loader: async ({ context, params }) => {
     await context.queryClient.invalidateQueries({ queryKey: ["student"] });

@@ -11,7 +11,7 @@ import { adminExamsQuery } from "@/lib/teacher-queries";
 import { setExamStatus } from "@/lib/teacher.functions";
 
 export const Route = createFileRoute("/_authenticated/admin/exams")({
-  head: () => ({ meta: [{ title: "Examination management – DRISHTI" }, { name: "description", content: "Every examination on the platform." }] }),
+  head: () => ({ meta: [{ title: "Examination management – स्वरlekh" }, { name: "description", content: "Every examination on the platform." }] }),
   beforeLoad: ({ context }) => guard(context.queryClient, ["admin"]),
   loader: ({ context }) => context.queryClient.ensureQueryData(adminExamsQuery),
   component: AdminExams,

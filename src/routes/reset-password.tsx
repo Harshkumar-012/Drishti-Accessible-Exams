@@ -10,11 +10,11 @@ import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/reset-password")({
   head: () => ({
     meta: [
-      { title: "Choose a new password – DRISHTI" },
-      { name: "description", content: "Set a new password for your DRISHTI account." },
+      { title: "Choose a new password – स्वरlekh" },
+      { name: "description", content: "Set a new password for your स्वरlekh account." },
       { name: "robots", content: "noindex" },
-      { property: "og:title", content: "Choose a new password – DRISHTI" },
-      { property: "og:description", content: "Set a new password for your DRISHTI account." },
+      { property: "og:title", content: "Choose a new password – स्वरlekh" },
+      { property: "og:description", content: "Set a new password for your स्वरlekh account." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

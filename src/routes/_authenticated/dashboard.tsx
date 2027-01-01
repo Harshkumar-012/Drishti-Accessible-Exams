@@ -5,7 +5,7 @@ import { TeacherDashboard } from "@/components/dashboards/teacher-dashboard";
 import { guard, useMe } from "@/hooks/use-me";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
-  head: () => ({ meta: [{ title: "Dashboard – DRISHTI" }, { name: "description", content: "Your DRISHTI dashboard." }] }),
+  head: () => ({ meta: [{ title: "Dashboard – स्वरlekh" }, { name: "description", content: "Your स्वरlekh dashboard." }] }),
   beforeLoad: ({ context }) => guard(context.queryClient),
   component: DashboardPage,
 });

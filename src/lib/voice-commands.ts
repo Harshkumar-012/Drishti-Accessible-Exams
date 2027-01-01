@@ -267,7 +267,7 @@ export function parseCommand(raw: string): VoiceCommand {
   return { type: "unknown", text: raw.trim() };
 }
 
-/** "student at drishti dot demo" becomes "student@drishti.demo". */
+/** "student at स्वरlekh dot demo" becomes "student@स्वरlekh.demo". */
 export function normalizeSpokenEmail(heard: string): string {
   return heard
     .toLowerCase()
@@ -325,7 +325,7 @@ export const PORTAL_HELP_HI =
   "आप बोल सकते हैं: डैशबोर्ड खोलें, परीक्षा खोलें, परिणाम खोलें, इतिहास खोलें, प्रोफाइल खोलें, दोहराएं, परीक्षा शुरू करें, तेज़ बोलें, धीरे बोलें, अंग्रेज़ी में बोलें, और लॉग आउट। परीक्षा के दौरान परीक्षा के आदेश सुनने के लिए मदद बोलें।";
 
 export const LOGIN_HELP =
-  "On this page you can say: enter username, then say your email address, for example student at drishti dot demo. Say enter password, then type or say your password. " +
+  "On this page you can say: enter username, then say your email address, for example student at स्वरlekh dot demo. Say enter password, then type or say your password. " +
   "Say login to sign in. Say cancel to stop entering a field, and repeat to hear the last message again. I never repeat your password.";
 
 export const LOGIN_HELP_HI =

@@ -14,7 +14,7 @@ import { examResultsQuery } from "@/lib/teacher-queries";
 import { publishResults } from "@/lib/teacher.functions";
 
 export const Route = createFileRoute("/_authenticated/teacher/exams/$examId/results")({
-  head: () => ({ meta: [{ title: "Exam results – DRISHTI" }, { name: "description", content: "Scores, reviews and reports for this exam." }] }),
+  head: () => ({ meta: [{ title: "Exam results – स्वरlekh" }, { name: "description", content: "Scores, reviews and reports for this exam." }] }),
   beforeLoad: ({ context }) => guard(context.queryClient, ["teacher", "admin"]),
   loader: ({ context, params }) => context.queryClient.ensureQueryData(examResultsQuery(params.examId)),
   component: ResultsPage,
@@ -42,7 +42,7 @@ function ResultsPage() {
       ["Question", "Topic", "Type", "Answered", "Correct", "Accuracy %"],
       ...data.questions.map((q) => [`Q${q.number}. ${q.text}`, q.topic, q.type, q.answered, q.correct, q.accuracy]),
     ];
-    downloadText(`drishti-${data.exam.title.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}-results.csv`, toCsv(rows), "text/csv;charset=utf-8");
+    downloadText(`स्वरlekh-${data.exam.title.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}-results.csv`, toCsv(rows), "text/csv;charset=utf-8");
   };
 
   const objective = data.questions.filter((q) => q.accuracy !== null);

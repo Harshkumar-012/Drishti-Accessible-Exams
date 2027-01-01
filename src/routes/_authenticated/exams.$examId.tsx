@@ -15,7 +15,7 @@ import { startAttempt } from "@/lib/student.functions";
 import { QUESTION_TYPE_LABEL } from "@/lib/types";
 
 export const Route = createFileRoute("/_authenticated/exams/$examId")({
-  head: () => ({ meta: [{ title: "Exam instructions – DRISHTI" }, { name: "description", content: "Read or listen to the instructions before you start." }] }),
+  head: () => ({ meta: [{ title: "Exam instructions – स्वरlekh" }, { name: "description", content: "Read or listen to the instructions before you start." }] }),
   beforeLoad: ({ context }) => guard(context.queryClient, ["student"]),
   loader: ({ context, params }) => context.queryClient.ensureQueryData(examIntroQuery(params.examId)),
   component: ExamIntro,

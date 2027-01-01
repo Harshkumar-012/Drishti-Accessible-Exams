@@ -12,7 +12,7 @@ import { reviewQuery } from "@/lib/teacher-queries";
 import { aiEvaluateAttempt, saveReview } from "@/lib/teacher.functions";
 
 export const Route = createFileRoute("/_authenticated/teacher/review/$attemptId")({
-  head: () => ({ meta: [{ title: "Review answers – DRISHTI" }, { name: "description", content: "Review and mark a student's answers." }] }),
+  head: () => ({ meta: [{ title: "Review answers – स्वरlekh" }, { name: "description", content: "Review and mark a student's answers." }] }),
   beforeLoad: ({ context }) => guard(context.queryClient, ["teacher", "admin"]),
   loader: ({ context, params }) => context.queryClient.ensureQueryData(reviewQuery(params.attemptId)),
   component: ReviewPage,

@@ -20,7 +20,7 @@ import { addQuestions, deleteExam, deleteQuestion, generateQuestions, importQues
 import { QUESTION_TYPE_LABEL } from "@/lib/types";
 
 export const Route = createFileRoute("/_authenticated/teacher/exams/$examId/")({
-  head: () => ({ meta: [{ title: "Manage exam – DRISHTI" }, { name: "description", content: "Questions, settings and student assignment." }] }),
+  head: () => ({ meta: [{ title: "Manage exam – स्वरlekh" }, { name: "description", content: "Questions, settings and student assignment." }] }),
   beforeLoad: ({ context }) => guard(context.queryClient, ["teacher", "admin"]),
   loader: ({ context, params }) => context.queryClient.ensureQueryData(examEditorQuery(params.examId)),
   component: ExamEditor,

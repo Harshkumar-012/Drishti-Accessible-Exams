@@ -12,7 +12,7 @@ import { guard, useSavePrefs } from "@/hooks/use-me";
 import { DEFAULT_PREFS } from "@/lib/types";
 
 export const Route = createFileRoute("/_authenticated/settings/accessibility")({
-  head: () => ({ meta: [{ title: "Accessibility settings – DRISHTI" }, { name: "description", content: "Theme, contrast, text size, spacing and motion." }] }),
+  head: () => ({ meta: [{ title: "Accessibility settings – स्वरlekh" }, { name: "description", content: "Theme, contrast, text size, spacing and motion." }] }),
   beforeLoad: ({ context }) => guard(context.queryClient),
   component: AccessibilitySettings,
 });

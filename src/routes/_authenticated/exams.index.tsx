@@ -9,7 +9,7 @@ import { studentHomeQuery } from "@/lib/queries";
 import { wordsToNumber } from "@/lib/voice-commands";
 
 export const Route = createFileRoute("/_authenticated/exams/")({
-  head: () => ({ meta: [{ title: "Exams – DRISHTI" }, { name: "description", content: "Exams and practice sets assigned to you." }] }),
+  head: () => ({ meta: [{ title: "Exams – स्वरlekh" }, { name: "description", content: "Exams and practice sets assigned to you." }] }),
   beforeLoad: ({ context }) => guard(context.queryClient, ["student"]),
   loader: ({ context }) => context.queryClient.ensureQueryData(studentHomeQuery),
   component: ExamsPage,

@@ -1,8 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { DEFAULT_PREFS, type Prefs } from "@/lib/types";
 
-const STORAGE_KEY = "drishti-prefs";
-const LANG_KEY = "drishti-lang";
+const STORAGE_KEY = "स्वरlekh-prefs";
+const LANG_KEY = "स्वरlekh-lang";
 
 interface PrefsValue {
   prefs: Prefs;

@@ -12,7 +12,7 @@ import { historyQuery } from "@/lib/queries";
 import { getRecommendations } from "@/lib/student.functions";
 
 export const Route = createFileRoute("/_authenticated/results/")({
-  head: () => ({ meta: [{ title: "Results – DRISHTI" }, { name: "description", content: "Your results, performance charts and study advice." }] }),
+  head: () => ({ meta: [{ title: "Results – स्वरlekh" }, { name: "description", content: "Your results, performance charts and study advice." }] }),
   beforeLoad: ({ context }) => guard(context.queryClient, ["student"]),
   loader: ({ context }) => context.queryClient.ensureQueryData(historyQuery),
   component: ResultsPage,

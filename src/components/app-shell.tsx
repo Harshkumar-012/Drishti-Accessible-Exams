@@ -243,7 +243,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         Skip to main content
       </a>
       <aside className="sticky top-0 hidden h-screen w-72 shrink-0 flex-col bg-sidebar p-4 text-sidebar-foreground lg:flex">
-        <Link to="/dashboard" className="mb-6 rounded-lg px-2 py-2" aria-label="DRISHTI dashboard">
+        <Link to="/dashboard" className="mb-6 rounded-lg px-2 py-2" aria-label="स्वरlekh dashboard">
           <Logo onDark />
         </Link>
         <nav aria-label="Main" className="flex-1 overflow-y-auto">

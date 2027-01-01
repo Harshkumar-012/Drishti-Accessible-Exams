@@ -11,7 +11,7 @@ import { grantExtension } from "@/lib/teacher.functions";
 import { formatClock } from "@/lib/timer";
 
 export const Route = createFileRoute("/_authenticated/teacher/exams/$examId/live")({
-  head: () => ({ meta: [{ title: "Live progress – DRISHTI" }, { name: "description", content: "Follow students while they take the exam." }] }),
+  head: () => ({ meta: [{ title: "Live progress – स्वरlekh" }, { name: "description", content: "Follow students while they take the exam." }] }),
   beforeLoad: ({ context }) => guard(context.queryClient, ["teacher", "admin"]),
   loader: ({ context, params }) => context.queryClient.ensureQueryData(liveQuery(params.examId)),
   component: LivePage,

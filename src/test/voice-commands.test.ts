@@ -94,11 +94,11 @@ describe("submitting needs an explicit confirmation", () => {
 
 describe("spoken sign-in details", () => {
   it("builds an email address from speech", () => {
-    expect(normalizeSpokenEmail("Student at drishti dot demo.")).toBe("student@drishti.demo");
+    expect(normalizeSpokenEmail("Student at स्वरlekh dot demo.")).toBe("student@स्वरlekh.demo");
     expect(normalizeSpokenEmail("priya underscore k at the rate school dot ac dot in")).toBe("priya_k@school.ac.in");
   });
 
   it("builds a password from speech", () => {
-    expect(normalizeSpokenSecret("capital d rishti at capital s tud two")).toBe("Drishti@Stud2");
+    expect(normalizeSpokenSecret("capital d rishti at capital s tud two")).toBe("स्वरlekh@Stud2");
   });
 });

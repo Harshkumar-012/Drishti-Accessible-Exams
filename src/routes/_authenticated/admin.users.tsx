@@ -19,7 +19,7 @@ import { guard, useMe } from "@/hooks/use-me";
 import { approveTeacher, createUser, deleteUser, listUsers, setAccommodation, setUserStatus } from "@/lib/admin.functions";
 
 export const Route = createFileRoute("/_authenticated/admin/users")({
-  head: () => ({ meta: [{ title: "User management – DRISHTI" }, { name: "description", content: "Manage students, teachers and administrators." }] }),
+  head: () => ({ meta: [{ title: "User management – स्वरlekh" }, { name: "description", content: "Manage students, teachers and administrators." }] }),
   validateSearch: (s: Record<string, unknown>): { role?: string; q?: string; page?: number } => {
     const role = s["role"];
     const q = s["q"];
@@ -35,11 +35,25 @@ type RoleFilter = (typeof ROLES)[number];
 type UserRow = Awaited<ReturnType<typeof listUsers>>["users"][number];
 
 const createSchema = z.object({
-  fullName: z.string().trim().min(2, "Enter the person's name").max(100),
-  email: z.string().trim().email("Enter a valid email address"),
-  password: z.string().min(8, "The password needs at least 8 characters").max(72),
+  fullName: z.string().trim()
+    .min(2, "Enter the person's name")
+    .max(100),
+
+  email: z.string().trim()
+    .min(1, "Enter roll number or teacher ID")
+    .max(200)
+    .regex(
+      /^[a-zA-Z0-9_-]+$/,
+      "Use only letters, numbers, hyphens or underscores"
+    ),
+
+  password: z.string()
+    .min(8, "Password must have at least 8 characters")
+    .max(72),
+
   institution: z.string().trim().max(150),
-  role: z.enum(["student", "teacher", "admin"]),
+
+  role: z.enum(["student", "teacher"]),
 });
 
 function UsersPage() {
@@ -270,40 +284,136 @@ function UsersPage() {
       </Dialog>
 
       <Dialog open={createOpen} onOpenChange={setCreateOpen}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle className="text-2xl">Add user</DialogTitle>
-            <DialogDescription>The account is ready to use at once. Share the password with the person privately.</DialogDescription>
-          </DialogHeader>
-          <form onSubmit={submitCreate} noValidate className="space-y-4">
-            <Field label="Role" htmlFor="new-role">
-              <Select value={form.role} onValueChange={(v) => setForm({ ...form, role: v })}>
-                <SelectTrigger id="new-role">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="student">Student</SelectItem>
-                  <SelectItem value="teacher">Teacher (approved)</SelectItem>
-                  <SelectItem value="admin">Administrator</SelectItem>
-                </SelectContent>
-              </Select>
-            </Field>
-            <TextField label="Full name" required value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} error={errors["fullName"]} />
-            <TextField label="Email address" type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} error={errors["email"]} />
-            <TextField label="Temporary password" type="text" required autoComplete="off" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} error={errors["password"]} hint="At least 8 characters." />
-            <TextField label="School or institution" value={form.institution} onChange={(e) => setForm({ ...form, institution: e.target.value })} error={errors["institution"]} />
-            <DialogFooter className="gap-2">
-              <Button type="button" variant="outline" onClick={() => setCreateOpen(false)}>
-                Cancel
-              </Button>
-              <Button type="submit" disabled={create.isPending}>
-                {create.isPending && <Loader2 aria-hidden="true" className="animate-spin" />}
-                {create.isPending ? "Creating…" : "Create account"}
-              </Button>
-            </DialogFooter>
-          </form>
-        </DialogContent>
-      </Dialog>
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle className="text-2xl">
+        Create User Account
+      </DialogTitle>
+
+      <DialogDescription>
+        Create a student or teacher account.
+      </DialogDescription>
+    </DialogHeader>
+
+    <form
+      onSubmit={submitCreate}
+      noValidate
+      className="space-y-4"
+    >
+      <Field label="Select Role" htmlFor="new-role">
+        <Select
+          value={form.role}
+          onValueChange={(v) =>
+            setForm({
+              ...form,
+              role: v,
+              email: "",
+            })
+          }
+        >
+          <SelectTrigger id="new-role">
+            <SelectValue />
+          </SelectTrigger>
+
+          <SelectContent>
+            <SelectItem value="student">
+              Student
+            </SelectItem>
+
+            <SelectItem value="teacher">
+              Teacher
+            </SelectItem>
+          </SelectContent>
+        </Select>
+      </Field>
+
+      <TextField
+        label="Full Name"
+        required
+        value={form.fullName}
+        onChange={(e) =>
+          setForm({
+            ...form,
+            fullName: e.target.value,
+          })
+        }
+        error={errors["fullName"]}
+      />
+
+      <TextField
+        label={
+          form.role === "student"
+            ? "Student Roll Number"
+            : "Teacher ID"
+        }
+        type="text"
+        required
+        value={form.email}
+        onChange={(e) =>
+          setForm({
+            ...form,
+            email: e.target.value,
+          })
+        }
+        error={errors["email"]}
+      />
+
+      <TextField
+        label="Temporary Password"
+        type="password"
+        required
+        autoComplete="new-password"
+        value={form.password}
+        onChange={(e) =>
+          setForm({
+            ...form,
+            password: e.target.value,
+          })
+        }
+        error={errors["password"]}
+        hint="Minimum 8 characters."
+      />
+
+      <TextField
+        label="School or Institution"
+        value={form.institution}
+        onChange={(e) =>
+          setForm({
+            ...form,
+            institution: e.target.value,
+          })
+        }
+        error={errors["institution"]}
+      />
+
+      <DialogFooter className="gap-2">
+        <Button
+          type="button"
+          variant="outline"
+          onClick={() => setCreateOpen(false)}
+        >
+          Cancel
+        </Button>
+
+        <Button
+          type="submit"
+          disabled={create.isPending}
+        >
+          {create.isPending && (
+            <Loader2
+              aria-hidden="true"
+              className="animate-spin"
+            />
+          )}
+
+          {create.isPending
+            ? "Creating..."
+            : "Create Account"}
+        </Button>
+      </DialogFooter>
+    </form>
+  </DialogContent>
+</Dialog>
 
       <AlertDialog open={!!toDelete} onOpenChange={(o) => !o && setToDelete(null)}>
         <AlertDialogContent>

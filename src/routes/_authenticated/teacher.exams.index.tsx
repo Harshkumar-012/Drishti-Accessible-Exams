@@ -7,7 +7,7 @@ import { guard } from "@/hooks/use-me";
 import { teacherDashboardQuery } from "@/lib/teacher-queries";
 
 export const Route = createFileRoute("/_authenticated/teacher/exams/")({
-  head: () => ({ meta: [{ title: "My exams – DRISHTI" }, { name: "description", content: "Create, schedule and manage your exams." }] }),
+  head: () => ({ meta: [{ title: "My exams – स्वरlekh" }, { name: "description", content: "Create, schedule and manage your exams." }] }),
   beforeLoad: ({ context }) => guard(context.queryClient, ["teacher", "admin"]),
   loader: ({ context }) => context.queryClient.ensureQueryData(teacherDashboardQuery),
   component: TeacherExams,

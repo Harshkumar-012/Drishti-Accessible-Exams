@@ -13,7 +13,7 @@ import { listAuditLogs } from "@/lib/admin.functions";
 import { downloadText, toCsv } from "@/lib/download";
 
 export const Route = createFileRoute("/_authenticated/admin/activity")({
-  head: () => ({ meta: [{ title: "Activity log – DRISHTI" }, { name: "description", content: "Audit log of actions on the platform." }] }),
+  head: () => ({ meta: [{ title: "Activity log – स्वरlekh" }, { name: "description", content: "Audit log of actions on the platform." }] }),
   validateSearch: (s: Record<string, unknown>): { q?: string; page?: number } => {
     const q = s["q"];
     const page = Number(s["page"]);
@@ -43,7 +43,7 @@ function ActivityPage() {
         title="Activity log"
         description="Who did what, and when. Exam sessions, publishing, reviews, account changes and AI use are recorded here."
         actions={
-          <Button type="button" variant="outline" disabled={!data?.logs.length} onClick={() => data && downloadText("drishti-activity-log.csv", toCsv([["When", "Who", "Action", "Area", "Details"], ...data.logs.map((l) => [formatDate(l.createdAt, true), l.actor, l.action, l.entityType, l.details])]), "text/csv;charset=utf-8")}>
+          <Button type="button" variant="outline" disabled={!data?.logs.length} onClick={() => data && downloadText("स्वरlekh-activity-log.csv", toCsv([["When", "Who", "Action", "Area", "Details"], ...data.logs.map((l) => [formatDate(l.createdAt, true), l.actor, l.action, l.entityType, l.details])]), "text/csv;charset=utf-8")}>
             <Download aria-hidden="true" /> Download this page
           </Button>
         }

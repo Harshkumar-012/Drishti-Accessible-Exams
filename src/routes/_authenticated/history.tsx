@@ -9,7 +9,7 @@ import { guard } from "@/hooks/use-me";
 import { historyQuery } from "@/lib/queries";
 
 export const Route = createFileRoute("/_authenticated/history")({
-  head: () => ({ meta: [{ title: "Exam history – DRISHTI" }, { name: "description", content: "Every exam and practice set you have submitted." }] }),
+  head: () => ({ meta: [{ title: "Exam history – स्वरlekh" }, { name: "description", content: "Every exam and practice set you have submitted." }] }),
   beforeLoad: ({ context }) => guard(context.queryClient, ["student"]),
   loader: ({ context }) => context.queryClient.ensureQueryData(historyQuery),
   component: HistoryPage,

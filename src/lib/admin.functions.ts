@@ -131,27 +131,123 @@ export const setAccommodation = createServerFn({ method: "POST" })
 export const createUser = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d) =>
-    z.object({ email: z.string().trim().email("Enter a valid email address").max(200), password: z.string().min(8, "The password needs at least 8 characters").max(72), fullName: z.string().trim().min(2, "Enter the person's name").max(100), role: z.enum(["student", "teacher", "admin"]), institution: z.string().trim().max(150) }).parse(d),
+    z.object({
+      email: z.string().trim().min(1).max(200),
+      password: z.string().min(8).max(72),
+      fullName: z.string().trim().min(2).max(100),
+      role: z.enum(["student", "teacher", "admin"]),
+      institution: z.string().trim().max(150),
+    }).parse(d)
   )
   .handler(async ({ data, context }) => {
-    await requireRole(context, ["admin"]);
-    const { data: created, error } = await db.auth.admin.createUser({
-      email: data.email, password: data.password, email_confirm: true,
-      user_metadata: { full_name: data.fullName, institution: data.institution, requested_role: data.role === "teacher" ? "teacher" : "student" },
-    });
-    if (error || !created.user) throw new Error(error?.message.includes("already") ? "An account with this email already exists." : "Could not create the account.");
+    const roles = await requireRole(context, [
+      "admin",
+      "teacher",
+    ]);
+
+    // Teacher can create only student accounts.
+    if (!roles.includes("admin") && data.role !== "student") {
+      throw new Error(
+        "Only administrators can create teacher accounts."
+      );
+    }
+
+    const identifier = data.email.trim().toLowerCase();
+
+    // Validate student roll number and teacher ID.
+    if (data.role !== "admin") {
+      if (!/^[a-z0-9_-]+$/.test(identifier)) {
+        throw new Error(
+          "Use only letters, numbers, hyphens or underscores for the login ID."
+        );
+      }
+    }
+
+    // Generate an ASCII-only internal email.
+    const loginEmail =
+      data.role === "admin"
+        ? z.string().email().parse(identifier)
+        : `${data.role}.${identifier}@accounts.svarlekh.com`;
+
+    // Create account in Supabase Auth.
+    const { data: created, error } =
+      await db.auth.admin.createUser({
+        email: loginEmail,
+        password: data.password,
+        email_confirm: true,
+
+        user_metadata: {
+          full_name: data.fullName,
+          institution: data.institution,
+          requested_role: data.role,
+        },
+      });
+
+    if (error || !created.user) {
+      throw new Error(
+        error?.message || "Could not create account."
+      );
+    }
+
     const id = created.user.id;
+
+    // Assign the selected role.
+    const { error: roleError } = await db
+      .from("user_roles")
+      .upsert(
+        {
+          user_id: id,
+          role: data.role,
+        },
+        {
+          onConflict: "user_id,role",
+        }
+      );
+
+    if (roleError) {
+      await db.auth.admin.deleteUser(id);
+
+      throw new Error("Could not assign user role.");
+    }
+
+    // Approve teacher account automatically.
     if (data.role === "teacher") {
-      await db.from("user_roles").upsert({ user_id: id, role: "teacher" }, { onConflict: "user_id,role" });
-      await db.from("profiles").update({ teacher_approved: true }).eq("id", id);
+      const { error: profileError } = await db
+        .from("profiles")
+        .update({
+          teacher_approved: true,
+          requested_role: "teacher",
+        })
+        .eq("id", id);
+
+      if (profileError) {
+        throw new Error("Could not approve teacher profile.");
+      }
     }
+
     if (data.role === "admin") {
-      await db.from("user_roles").delete().eq("user_id", id);
-      await db.from("user_roles").insert({ user_id: id, role: "admin" });
-      await db.from("profiles").update({ requested_role: "admin" }).eq("id", id);
+      await db
+        .from("profiles")
+        .update({ requested_role: "admin" })
+        .eq("id", id);
     }
-    await audit(context.userId, "user.created", "user", id, { name: data.fullName, role: data.role });
-    return { id };
+
+    await audit(
+      context.userId,
+      "user.created",
+      "user",
+      id,
+      {
+        name: data.fullName,
+        role: data.role,
+      }
+    );
+
+    return {
+      id,
+      loginId: identifier,
+      role: data.role,
+    };
   });
 
 export const deleteUser = createServerFn({ method: "POST" })

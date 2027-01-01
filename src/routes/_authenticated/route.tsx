@@ -11,7 +11,7 @@ export const Route = createFileRoute("/_authenticated")({
     if (!data.user) throw redirect({ to: "/auth" });
   },
   loader: ({ context }) => context.queryClient.ensureQueryData(meQuery),
-  pendingComponent: () => <LoadingBlock label="Opening DRISHTI" />,
+  pendingComponent: () => <LoadingBlock label="Opening स्वरlekh" />,
   errorComponent: RouteError,
   component: () => (
     <AppShell>

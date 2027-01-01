@@ -24,7 +24,7 @@ import { updateProfile } from "@/lib/account.functions";
 export const Route = createFileRoute("/_authenticated/profile")({
   head: () => ({
     meta: [
-      { title: "Profile – DRISHTI" },
+      { title: "Profile – स्वरlekh" },
       {
         name: "description",
         content: "Your profile, language and password.",

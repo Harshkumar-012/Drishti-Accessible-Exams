@@ -13,12 +13,12 @@ import { guard, useSavePrefs } from "@/hooks/use-me";
 import { EXAM_HELP } from "@/lib/voice-commands";
 
 export const Route = createFileRoute("/_authenticated/settings/voice")({
-  head: () => ({ meta: [{ title: "Voice assistant settings – DRISHTI" }, { name: "description", content: "Speech speed, pitch, volume, voice and microphone behaviour." }] }),
+  head: () => ({ meta: [{ title: "Voice assistant settings – स्वरlekh" }, { name: "description", content: "Speech speed, pitch, volume, voice and microphone behaviour." }] }),
   beforeLoad: ({ context }) => guard(context.queryClient),
   component: VoiceSettings,
 });
 
-const SAMPLE = "This is how DRISHTI will read your questions. Question 1. Which planet is known as the Red Planet? Option A: Venus. Option B: Mars.";
+const SAMPLE = "This is how स्वरlekh will read your questions. Question 1. Which planet is known as the Red Planet? Option A: Venus. Option B: Mars.";
 
 function VoiceSettings() {
   const { prefs, language } = usePrefs();
@@ -36,14 +36,14 @@ function VoiceSettings() {
 
   return (
     <>
-      <PageHeader title="Voice assistant settings" description="How DRISHTI speaks to you and listens to you. Changes are saved to your account." />
+      <PageHeader title="Voice assistant settings" description="How स्वरlekh speaks to you and listens to you. Changes are saved to your account." />
       <div className="grid gap-6 lg:grid-cols-2">
         <section aria-labelledby="speech-heading" className="space-y-6 rounded-2xl border border-border bg-card p-6 shadow-soft">
           <h2 id="speech-heading" className="text-xl font-bold">
             Speech
           </h2>
           {!ttsSupported && <p role="status" className="rounded-xl bg-muted p-4">This browser has no built-in voice. Messages are sent to your screen reader instead.</p>}
-          <ToggleRow label="Built-in voice" description="DRISHTI reads pages, questions and confirmations aloud. Turn off if your screen reader already does this." checked={prefs.voice_enabled} onChange={(v) => save({ voice_enabled: v })} />
+          <ToggleRow label="Built-in voice" description="स्वरlekh reads pages, questions and confirmations aloud. Turn off if your screen reader already does this." checked={prefs.voice_enabled} onChange={(v) => save({ voice_enabled: v })} />
           {sliders.map((s) => (
             <div key={s.key}>
               <div className="mb-3 flex items-center justify-between">

@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils";
 import { EXAM_HELP, EXAM_HELP_HI, parseCommand, type VoiceCommand } from "@/lib/voice-commands";
 
 export const Route = createFileRoute("/_authenticated/attempt/$attemptId")({
-  head: () => ({ meta: [{ title: "Exam in progress – DRISHTI" }, { name: "description", content: "Live accessible examination." }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Exam in progress – स्वरlekh" }, { name: "description", content: "Live accessible examination." }, { name: "robots", content: "noindex" }] }),
   beforeLoad: ({ context }) => guard(context.queryClient, ["student"]),
   loader: async ({ context, params }) => {
     const session = await context.queryClient.fetchQuery(attemptQuery(params.attemptId));

@@ -13,7 +13,7 @@ import { guard } from "@/hooks/use-me";
 import { listFeedback, respondFeedback } from "@/lib/admin.functions";
 
 export const Route = createFileRoute("/_authenticated/admin/feedback")({
-  head: () => ({ meta: [{ title: "Complaints and feedback – DRISHTI" }, { name: "description", content: "Read and answer complaints, feedback and accommodation requests." }] }),
+  head: () => ({ meta: [{ title: "Complaints and feedback – स्वरlekh" }, { name: "description", content: "Read and answer complaints, feedback and accommodation requests." }] }),
   validateSearch: (s: Record<string, unknown>): { status?: string } => {
     const status = s["status"];
     return typeof status === "string" && status ? { status } : {};
