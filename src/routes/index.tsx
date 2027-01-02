@@ -42,6 +42,7 @@ function Landing() {
             alt="स्वरlekh Logo"
             className="mb-5 h-28 w-auto rounded-xl object-contain sm:h-36"
           />
+          
 
           <h1 className="font-display text-4xl font-extrabold sm:text-6xl">
             Accessible Exam Portal

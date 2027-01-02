@@ -39,10 +39,22 @@ type SimpleCommand =
   | "read_instructions"
   | "change_answer"
   | "faster"
-  | "slower";
+  | "slower"
+  | "support_category"
+  | "support_subject"
+  | "support_message"
+  | "support_read"
+  | "support_send";
+
+export type SupportCategory =
+  | "accessibility"
+  | "technical"
+  | "complaint"
+  | "feedback";
 
 export type VoiceCommand =
   | { type: SimpleCommand }
+  | { type: "support_select"; category: SupportCategory }
   | { type: "select"; option: string }
   | { type: "goto"; number: number }
   | { type: "navigate"; target: NavTarget }
@@ -224,7 +236,7 @@ const VERB_FORMS: [string, string[]][] = [
   ],
   [
     "बदलो",
-    ["बदलें", "बदले", "बदलिए", "बदलिए", "बदलिये"],
+    ["बदलें", "बदले", "बदलिए", "बदलिये"],
   ],
   [
     "दिखाओ",
@@ -496,7 +508,9 @@ const PHRASES: [string, string[]][] = [
     ],
   ],
 
-  // Student login commands
+  // ========================================
+  // STUDENT LOGIN COMMANDS
+  // ========================================
 
   [
     "open login",
@@ -645,6 +659,98 @@ const PHRASES: [string, string[]][] = [
     "bookmark",
     ["बुकमार्क करें", "बुकमार्क", "निशान लगाएं"],
   ],
+
+  // ========================================
+  // FEEDBACK AND SUPPORT HINDI COMMANDS
+  // ========================================
+
+  [
+    "select category",
+    [
+      "कैटेगरी चुनें",
+      "श्रेणी चुनें",
+      "कैटेगरी बदलें",
+      "category chuno",
+      "category chunen",
+      "category badlo",
+    ],
+  ],
+  [
+    "enter subject",
+    [
+      "विषय लिखें",
+      "विषय दर्ज करें",
+      "सब्जेक्ट लिखें",
+      "सब्जेक्ट दर्ज करें",
+      "subject likho",
+      "subject darj karo",
+    ],
+  ],
+  [
+    "enter message",
+    [
+      "मैसेज लिखें",
+      "मैसेज दर्ज करें",
+      "संदेश लिखें",
+      "संदेश दर्ज करें",
+      "message likho",
+      "message darj karo",
+    ],
+  ],
+  [
+    "read feedback",
+    [
+      "फीडबैक पढ़ें",
+      "फीडबैक सुनाएं",
+      "मेरा फीडबैक पढ़ें",
+      "फीडबैक दोहराएं",
+      "feedback padho",
+      "feedback sunao",
+    ],
+  ],
+  [
+    "send feedback",
+    [
+      "फीडबैक भेजें",
+      "फीडबैक जमा करें",
+      "फीडबैक सबमिट करें",
+      "feedback bhejo",
+      "feedback submit karo",
+    ],
+  ],
+  [
+    "select accessibility",
+    [
+      "एक्सेसिबिलिटी चुनें",
+      "एक्सेसिबिलिटी सेलेक्ट करें",
+      "accessibility chuno",
+    ],
+  ],
+  [
+    "select technical",
+    [
+      "टेक्निकल चुनें",
+      "टेक्निकल सेलेक्ट करें",
+      "technical chuno",
+    ],
+  ],
+  [
+    "select complaint",
+    [
+      "शिकायत चुनें",
+      "कंप्लेंट चुनें",
+      "complaint chuno",
+    ],
+  ],
+  [
+    "select feedback",
+    [
+      "फीडबैक चुनें",
+      "फीडबैक सेलेक्ट करें",
+      "feedback chuno",
+    ],
+  ],
+
   ["go to", ["पर जाएं", "par jao", "par chalo"]],
   [
     "select",
@@ -669,6 +775,11 @@ const PHRASES: [string, string[]][] = [
   ["results", ["परिणाम", "रिजल्ट", "नतीजे"]],
   ["history", ["इतिहास", "हिस्ट्री"]],
   ["profile", ["प्रोफाइल"]],
+  ["support", ["सपोर्ट"]],
+  ["feedback", ["फीडबैक"]],
+  ["complaint", ["कंप्लेंट", "शिकायत"]],
+  ["accessibility", ["एक्सेसिबिलिटी"]],
+  ["technical", ["टेक्निकल"]],
   ["true", ["सही", "सत्य", "ट्रू", "sahi"]],
   ["false", ["गलत", "असत्य", "फॉल्स", "galat"]],
   ["yes", ["हां", "जी हां", "haan"]],
@@ -769,6 +880,58 @@ export function parseCommand(raw: string): VoiceCommand {
   }
 
   const text = toEnglish(base);
+
+  // ========================================
+  // FEEDBACK AND SUPPORT COMMANDS
+  // ========================================
+
+  // Select category
+  if (
+    /^(select|choose|change|set|open) (the |my )?category$/.test(text)
+  ) {
+    return { type: "support_category" };
+  }
+
+  // Enter or edit subject
+  if (
+    /^(enter|write|fill|change|edit|dictate|type) (my |the )?subject$/.test(text)
+  ) {
+    return { type: "support_subject" };
+  }
+
+  // Enter or edit message
+  if (
+    /^(enter|write|fill|change|edit|dictate|type) (my |the )?message$/.test(text)
+  ) {
+    return { type: "support_message" };
+  }
+
+  // Read feedback
+  if (
+    /^(read|repeat|speak) (my |the )?(feedback|message|support form|summary|subject)$/.test(text)
+  ) {
+    return { type: "support_read" };
+  }
+
+  // Send feedback
+  if (
+    /^(send|submit) (my |the )?(feedback|message|complaint|support request)$/.test(text)
+  ) {
+    return { type: "support_send" };
+  }
+
+  // Select category directly
+  const supportCategory =
+    /^(select|choose|pick|set|category) (the )?(category )?(accessibility|technical|complaint|feedback)$/.exec(
+      text,
+    );
+
+  if (supportCategory?.[4]) {
+    return {
+      type: "support_select",
+      category: supportCategory[4] as SupportCategory,
+    };
+  }
 
   // ========================================
   // STUDENT LOGIN COMMANDS
@@ -956,7 +1119,7 @@ export function parseCommand(raw: string): VoiceCommand {
     return { type: "cancel" };
   }
 
-  if (/\b(confirm|yes submit|i confirm)\b/.test(text)) {
+  if (/^(confirm|confirm submission|yes submit|i confirm)$/.test(text)) {
     return { type: "confirm" };
   }
 
@@ -1178,10 +1341,17 @@ export const EXAM_HELP_HI =
 
 export const PORTAL_HELP =
   "You can say: open dashboard, open exams, open results, open history, open profile, open accessibility settings, open voice settings, open support, " +
-  "read page, repeat, start exam, speak faster, speak slower, switch to Hindi, and log out. On the exam screen say help to hear the exam commands.";
+  "read page, repeat, start exam, speak faster, speak slower, switch to Hindi, and log out. " +
+  "On the support page, say select category, select accessibility, select technical, select complaint, or select feedback. " +
+  "Say enter subject to dictate your subject, enter message to dictate your message, read feedback to hear your feedback, " +
+  "and send feedback to submit after confirmation. " +
+  "On the exam screen say help to hear the exam commands.";
 
 export const PORTAL_HELP_HI =
-  "आप बोल सकते हैं: डैशबोर्ड खोलें, परीक्षा खोलें, परिणाम खोलें, इतिहास खोलें, प्रोफाइल खोलें, दोहराएं, परीक्षा शुरू करें, तेज़ बोलें, धीरे बोलें, अंग्रेज़ी में बोलें, और लॉग आउट। परीक्षा के दौरान परीक्षा के आदेश सुनने के लिए मदद बोलें।";
+  "आप बोल सकते हैं: डैशबोर्ड खोलें, परीक्षा खोलें, परिणाम खोलें, इतिहास खोलें, प्रोफाइल खोलें, सपोर्ट खोलें, " +
+  "दोहराएं, परीक्षा शुरू करें, तेज़ बोलें, धीरे बोलें, अंग्रेज़ी में बोलें, और लॉग आउट। " +
+  "सपोर्ट पेज पर कैटेगरी चुनें, विषय लिखें, संदेश लिखें, फीडबैक पढ़ें और फीडबैक भेजें बोल सकते हैं। " +
+  "परीक्षा के दौरान परीक्षा के आदेश सुनने के लिए मदद बोलें।";
 
 // ==========================================
 // LOGIN HELP
@@ -1196,7 +1366,7 @@ export const LOGIN_HELP =
 
 export const LOGIN_HELP_HI =
   "इस पेज पर आप बोल सकते हैं: रोल नंबर दर्ज करें। फिर अपना रोल नंबर बोलें। " +
-  "पासवर्ड दर्ज करें, फिर अपना पासवर्ड बोलें या टाइप करें। " +
+  "पासवर्ड दर्ज करें, पासवर्ड बोलें या टाइप करें। " +
   "साइन इन करने के लिए लॉगिन करें बोलें। " +
   "किसी फ़ील्ड को छोड़ने के लिए रद्द करें बोलें। " +
   "मैं आपका पासवर्ड कभी नहीं दोहराती।";
